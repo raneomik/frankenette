@@ -16,7 +16,7 @@ final class SeoPresenter extends Nette\Application\UI\Presenter
     /**
      * the indexable pages; game rooms are noindex (random, short-lived addresses)
      */
-    private const array Pages = [':Home:default', ':RockPaperScissors:Base:default'];
+    private const array Pages = [':Home:default', ':Game:RockPaperScissors:default'];
 
     public function __construct(
         private readonly Translator $translator,

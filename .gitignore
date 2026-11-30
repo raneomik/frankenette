@@ -12,3 +12,6 @@
 /libs
 /www/assets/
 /assets/.build/
+
+# Tester
+/tests/**/output/

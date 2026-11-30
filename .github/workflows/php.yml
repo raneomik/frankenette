@@ -52,3 +52,6 @@ jobs:
 
           -   name: PhpStan
               run: vendor/bin/phpstan analyse -c .phpstan.neon --error-format=github --no-progress
+
+          -   name: Tests
+              run: vendor/bin/tester tests -C -s

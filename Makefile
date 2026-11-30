@@ -1,6 +1,6 @@
 # Facade of bin/dev. Vars: PORT=<port> PROD=1 V=-v (e.g. make up PORT=9000 PROD=1)
 .DEFAULT_GOAL := help
-.PHONY: help up start down restart build vendors php php-stop clear-logs clear-cache migrate migration rollback certs pwa-icon monitor monitor-down
+.PHONY: help up start down restart build vendors php php-stop clear-logs clear-cache migrate migration rollback certs pwa-icon monitor monitor-down test ci
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[32m%-12s\033[0m %s\n", $$1, $$2}'
@@ -59,7 +59,9 @@ stan: ## Run phpstan
 	@vendor/bin/phpstan analyse -c .phpstan.neon
 ts: ## Run typescript validation
 	@npm run validate && echo 'typescript ok'
-ci: ecs rector stan ts
+test: ## Run tests (in the app container: pdo_sqlite)
+	@docker compose exec -e XDEBUG_MODE=off app vendor/bin/tester tests -C -s
+ci: ecs rector stan ts test
 
 assets.dev: ## Run dev npm script
 	@npm run dev

@@ -49,7 +49,7 @@ trait Localized
     /**
      * @param array<string, mixed> $parameters
      */
-    private function translate(
+    protected function translate(
         string $id,
         array $parameters = [],
         ?string $domain = null,

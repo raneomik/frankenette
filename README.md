@@ -41,11 +41,27 @@ open it in two browsers to play against yourself.
 | `make build` | (Re)build the image |
 | `make php` | Same app on the PHP built-in server (`http://localhost:8000`) |
 | `make migrate` / `migration name=…` / `rollback` | dbmate migrations|
+| `make test` | Nette Tester suite (runs in the app container) |
 | `make certs` | Move FrankenPHP tls certificates & load them in navigator (wsl) |
 | `make monitor` | Grafana on `:3000` (admin/admin), Dozzle on `:8888` |
 
 `make` lists every target; append `PROD=1` to disable debug mode, `PORT=448` to set the port to run on, `V=-v` to print the executed commands.
 
+## Adding a game
+
+Rooms (presence, lobby, invitation, cleanup) are shared by every game: `App\Model\Game\Room\RoomFacade`
+and the abstract `App\Presentation\Game\GamePresenter`. A new game brings three things:
+
+1. **An engine** implementing `App\Model\Game\Engine\GameEngine`: `decide()` turns a `Move` into events
+   (or throws `IllegalMove` with a translation key), `apply()` folds an event into the state (pure),
+   `view()` projects the state for one player. `GamePlay` replays the room's `game_events` and appends the new ones
+   in an immediate transaction. Register it in `config/services.neon`.
+2. **A presenter** in `app/Presentation/Game/<Name>/` extending `GamePresenter`: `engine()`, its signals
+   (e.g. `handlePlay`) and, if needed, `streamParams()`; a `<Name>Template` class next to it is picked up by convention.
+3. **Templates** next to the presenter: `@layout.latte`, `default.latte`, `game.latte` and `template/*.stream.latte`
+   (`joined`, `left`, `played`, `waitingRooms`), plus a route in `App\Core\RouterFactory`.
+
+`tests/Support/CounterEngine.php` is the smallest engine; `RockPaperScissorsEngine` the real one.
 
 ## License
 

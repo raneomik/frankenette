@@ -246,6 +246,11 @@ stay compatible with the previous code (add a column now, drop the old one
 in the next version). In prod, there is no schema `rollback`: fix it with a
 new migration, or restore the database (below).
 
+Example: `20261201000000_create_rooms_and_game_events` adds `rooms` and `game_events` and copies
+`game_records` into them, but leaves `game_records` in place for the previous version; a later migration
+drops it. Moves played on the old version during the switch (a few seconds) are not copied, and a room
+opened on the old version in that window is unknown to the new one until its creator reopens it.
+
 ### Backup: [Litestream](https://litestream.io)
 
 Optional: without `litestream.env`, `deploy.sh` still deploys and warns that the database

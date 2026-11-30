@@ -15,7 +15,6 @@ application:
         5xx: Error:Error5xx
     mapping:
         *: App\Presentation\*\**Presenter
-        RockPaperScissors: App\Presentation\RockPaperScissors\*Presenter
 
 
 di:

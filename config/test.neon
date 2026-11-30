@@ -1,0 +1,9 @@
+# tests/Support/TestContainer: a temporary SQLite file shared by the players of a test (A, B)
+database:
+    dsn: %testDsn%
+
+# no Vite build in tests (CI): wwwDir = project root (TestContainer), assets read from the sources
+assets:
+    mapping:
+        default:
+            type: file
