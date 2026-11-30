@@ -1,21 +1,21 @@
 import confetti from 'canvas-confetti';
 
-/** <x-confetti emoji="✌️">: fires a burst when inserted dynamically into the page */
+const fire = confetti.create(undefined, {resize: true, useWorker: false});
+
 class XConfetti extends HTMLElement {
     connectedCallback(): void {
         if (initialUpgrade || matchMedia('(prefers-reduced-motion: reduce)').matches)
             return;
 
         const emoji = this.getAttribute('emoji');
-        const count = (this.getAttribute('count') ?? 60) as number;
-        const spread = (this.getAttribute('spread') ?? 80) as number;
         const shapes = emoji ? [confetti.shapeFromText({text: emoji, scalar: 2})] : undefined;
-        confetti({
-            particleCount: count,
-            spread: spread,
+
+        fire({
+            particleCount: Number(this.getAttribute('count') ?? 60),
+            spread: Number(this.getAttribute('spread') ?? 80),
             origin: {y: 0.6},
             scalar: 2,
-            ...(shapes && {shapes})
+            ...(shapes && {shapes}),
         });
     }
 }
