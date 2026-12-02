@@ -6,6 +6,7 @@ namespace App\Presentation\Seo;
 
 use Contributte\Translation\Translator;
 use Nette;
+use Nette\Application\Responses\TextResponse;
 
 /**
  * robots.txt and sitemap.xml, generated so that the URLs follow the router and the host
@@ -20,8 +21,23 @@ final class SeoPresenter extends Nette\Application\UI\Presenter
 
     public function __construct(
         private readonly Translator $translator,
+        private readonly string $indexNowKey = '',
     ) {
         parent::__construct();
+    }
+
+    /**
+     * IndexNow ownership proof: search engines fetch /<key>.txt and expect the key in it;
+     * the key is not a secret (it is public here), it only has to match what the deploy submits
+     */
+    public function actionIndexNowKey(string $key): void
+    {
+        if ('' === $this->indexNowKey || ! hash_equals($this->indexNowKey, $key)) {
+            $this->error();
+        }
+
+        $this->getHttpResponse()->setContentType('text/plain', 'utf-8');
+        $this->sendResponse(new TextResponse($key));
     }
 
     public function renderSitemap(): void

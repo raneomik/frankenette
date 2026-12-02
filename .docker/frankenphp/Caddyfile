@@ -36,9 +36,10 @@
         Cross-Origin-Opener-Policy same-origin
         # Report-Only first (violations in the browser console): once clean, set
         # CSP_HEADER=Content-Security-Policy to enforce it, no rebuild needed.
+        # CSP_ANALYTICS_ORIGIN (e.g. https://stats.raneomik.fr): the Umami tracker, script + collect requests; empty = none
         # sha256: the theme script inlined in app/Presentation/@layout.latte (recompute if it changes:
         # printf '%s' "<script body>" | openssl dgst -sha256 -binary | base64)
-        {$CSP_HEADER:Content-Security-Policy-Report-Only} "default-src 'self'; script-src 'self' 'sha256-lPKygQAghhlzI+DppV06MjI5u6ZtDM6HKHlcWxeHWXU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        {$CSP_HEADER:Content-Security-Policy-Report-Only} "default-src 'self'; script-src 'self' 'sha256-lPKygQAghhlzI+DppV06MjI5u6ZtDM6HKHlcWxeHWXU=' {$CSP_ANALYTICS_ORIGIN:}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' {$CSP_ANALYTICS_ORIGIN:}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     }
 
     mercure {

@@ -88,6 +88,11 @@ final readonly class Bootstrap
                 // php -r 'require "vendor/autoload.php"; print_r(Minishlink\WebPush\VAPID::createVapidKeys());'
                 'vapidPublicKey' => (string) getenv('VAPID_PUBLIC_KEY'),
                 'vapidPrivateKey' => (string) getenv('VAPID_PRIVATE_KEY'),
+                // IndexNow (Bing, Seznam, Yandex...): served as /<key>.txt, empty = off
+                'indexNowKey' => (string) getenv('INDEXNOW_KEY'),
+                // Umami (audience measurement without cookies): both empty = no tracker, e.g. in dev
+                'umamiScriptUrl' => (string) getenv('UMAMI_SCRIPT_URL'),
+                'umamiWebsiteId' => (string) getenv('UMAMI_WEBSITE_ID'),
             ]);
     }
 

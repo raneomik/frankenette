@@ -65,5 +65,12 @@ fi
 printf '%s %s (previously %s)\n' "$restore_point" "$TAG" "${previous:-none}" >> deploys.log
 echo "✓ $TAG is live (database restore point before it: $restore_point)"
 
+# sitemap URLs to IndexNow (indexnow.sh): off without INDEXNOW_KEY in app.env; a failure does not fail the deployment
+indexnow_key=$(sed -n 's/^INDEXNOW_KEY=//p' app.env 2>/dev/null || true)
+if [ -n "$indexnow_key" ]; then
+  APP_URL="https://$(sed -n 's/^HOST=//p' .env)" INDEXNOW_KEY="$indexnow_key" bash indexnow.sh \
+    || echo "⚠ IndexNow submission failed" >&2
+fi
+
 # unused images older than 7 days (the more recent ones stay available for a rollback)
 docker image prune -af --filter "until=168h" >/dev/null
