@@ -4,18 +4,22 @@ declare(strict_types=1);
 
 use PhpCsFixer\Fixer\Import\NoUnusedImportsFixer;
 use PhpCsFixer\Fixer\ControlStructure\YodaStyleFixer;
+use PhpCsFixer\Fixer\Strict\DeclareStrictTypesFixer;
+use Symplify\CodingStandard\Fixer\Spacing\SpaceAfterCommaHereNowDocFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 use Symplify\CodingStandard\Fixer\ArrayNotation\StandaloneLineInMultilineArrayFixer;
 
 return ECSConfig::configure()
     ->withPaths([
         __DIR__ . '/app',
+        __DIR__ . '/tests',
     ])
 
     /** @phpstan-ignore-next-line */
     ->withRules([
         /** @phpstan-ignore-next-line */
         NoUnusedImportsFixer::class,
+        DeclareStrictTypesFixer::class,
     ])
 
     ->withConfiguredRule(
@@ -40,5 +44,6 @@ return ECSConfig::configure()
 
     ->withSkip([
         StandaloneLineInMultilineArrayFixer::class,
+        SpaceAfterCommaHereNowDocFixer::class,
     ])
 ;

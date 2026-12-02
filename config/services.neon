@@ -5,6 +5,7 @@ services:
 	- App\Model\Game\Engine\EventStore
 	- App\Model\Game\Engine\GamePlay
 	- App\Model\Game\RockPaperScissors\RockPaperScissorsEngine
+	- App\Model\Game\TicTacToe\TicTacToeEngine
 
 	application.application:
 		setup:

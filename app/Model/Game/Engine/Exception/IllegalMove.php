@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Model\Game\Engine;
+namespace App\Model\Game\Engine\Exception;
 
 /**
  * a move refused by the rules; the presenter shows the translated key to the player

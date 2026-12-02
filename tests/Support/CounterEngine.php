@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Support;
 
-use App\Model\Game\Engine\Event;
+use App\Model\Game\Engine\Exception\IllegalMove;
 use App\Model\Game\Engine\GameEngine;
-use App\Model\Game\Engine\IllegalMove;
-use App\Model\Game\Engine\Move;
-use App\Model\Game\Engine\Seats;
 use App\Model\Game\Engine\State;
+use App\Model\Game\Engine\Value\Event;
+use App\Model\Game\Engine\Value\Move;
+use App\Model\Game\Engine\Value\Seats;
 
 /**
  * test-only engine: players add positive numbers until 10
@@ -35,7 +35,7 @@ final class CounterEngine implements GameEngine
     public function decide(State $state, string $playerId, Move $move): array
     {
         $n = $move->payload['n'] ?? 0;
-        if (! \is_int($n) || $n <= 0) {
+        if (! \is_int($n) || 0 >= $n) {
             throw new IllegalMove('counter.positive');
         }
 
@@ -49,7 +49,7 @@ final class CounterEngine implements GameEngine
         return new CounterState($state->total + (\is_int($n) ? $n : 0), $event->payload);
     }
 
-    public function view(State $state, string $viewerId): object
+    public function view(State $state, string $viewerId): State
     {
         return $state;
     }

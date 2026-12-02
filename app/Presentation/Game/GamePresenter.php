@@ -8,7 +8,8 @@ use App\Model\Game\Engine\GameEngine;
 use App\Model\Game\Engine\GamePlay;
 use App\Model\Game\Engine\State;
 use App\Model\Game\Room\RoomFacade;
-use App\Model\Game\Room\WaitingRoom;
+use App\Model\Game\Room\Value\Player;
+use App\Model\Game\Room\Value\WaitingRoom;
 use App\Model\Service\Messenger;
 use App\Model\Service\Randomiser;
 use App\Model\Service\RateLimiter;
@@ -124,6 +125,25 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
     }
 
     /**
+     * a player entered the room (not a reload), before the others are told: e.g. a new match starts
+     */
+    protected function arrived(string $room, string $playerId): void
+    {
+    }
+
+    /**
+     * joined/left streams: one view, $viewerId's, for the whole room (two players);
+     * a game with spectators overrides it to publish each presence its own view
+     * @param array<string, mixed> $params
+     */
+    protected function publishView(string $room, string $stream, string $viewerId, array $params): void
+    {
+        $this->messenger->toOthers($room, (string) $this->me->id, $this->streamTemplate($stream), $params + [
+            'state' => $this->view($room, $viewerId),
+        ] + $this->streamParams());
+    }
+
+    /**
      * <name>.stream.latte in the template/ directory next to the concrete presenter
      */
     protected function streamTemplate(string $name): string
@@ -173,6 +193,17 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
     public function actionGame(string $room): void
     {
         if (null !== $this->getSignal()) { // signals (play! via ajax or not, leave! via beacon) come through here too: only opening the page counts as an arrival
+            // a move only from a player of this game's room: not from outside (rooms are listed in the lobby),
+            // not into another game's log; leave! stays open, the presence may already be gone (cleanRooms)
+            if (! $this->isSignalReceiver($this, 'leave')
+                && ! $this->rooms->isPresent($room, $this->engine()->key(), (string) $this->me->id)
+            ) {
+                $this->flashMessage($this->translate('game.roomGone'), 'warning');
+                $this->redirect('default', [
+                    'room' => null,
+                ]);
+            }
+
             return;
         }
 
@@ -202,10 +233,14 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
             return;
         }
 
+        $this->arrived($room, $myId);
+
         $opponent = $this->rooms->opponent($room, $myId);
 
         // the waiting player may have closed the tab: Mercure would not reach them
-        $opponent && $this->notifyJoined($opponent->userId, $room);
+        if ($opponent instanceof Player) {
+            $this->notifyJoined($opponent->userId, $room);
+        }
 
         $this->refreshWaitingRoomList();
     }
@@ -221,12 +256,13 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
      */
     public function handleLeave(string $room, string $page): void
     {
+        $this->room = $room;
         $myId = (string) $this->me->id;
 
         if ($this->rooms->leave($room, $myId, $page)) {
-            $this->messenger->toOthers($room, $myId, $this->streamTemplate('left'), [
+            $this->publishView($room, 'left', $this->rooms->opponent($room, $myId)->userId ?? '', [
+                // as seen by the one who stays
                 'player' => $this->username(),
-                'state' => $this->view($room, $this->rooms->opponent($room, $myId)->userId ?? ''), // as seen by the one who stays
             ]);
         }
 
@@ -251,10 +287,10 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
      */
     private function notifyJoined(string $playerId, string $room): void
     {
-        $this->messenger->toOthers($room, (string) $this->me->id, $this->streamTemplate('joined'), [
+        $this->publishView($room, 'joined', $playerId, [
+            // as seen by the opponent
             'player' => $this->username(),
-            'state' => $this->view($room, $playerId), // as seen by the opponent
-        ] + $this->streamParams());
+        ]);
 
         try {
             $failures = $this->push->send(

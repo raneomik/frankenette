@@ -1,6 +1,10 @@
 <?php
 
-namespace App\Model\Game\RockPaperScissors\Enum;
+declare(strict_types=1);
+
+namespace App\Model\Game\RockPaperScissors\Value;
+
+use App\Model\Game\Engine\Value\Result;
 
 enum Hand: string
 {
@@ -29,6 +33,15 @@ enum Hand: string
             self::Scissors => '✌️',
             self::Lizard => '🤏',
             self::Spock => '🖖',
+        };
+    }
+
+    public function outcome(self $opponent): Result
+    {
+        return match (true) {
+            $this->beats($opponent) => Result::Win,
+            $opponent->beats($this) => Result::Lose,
+            default => Result::Draw,
         };
     }
 }

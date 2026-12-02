@@ -59,8 +59,8 @@ stan: ## Run phpstan
 	@vendor/bin/phpstan analyse -c .phpstan.neon
 ts: ## Run typescript validation
 	@npm run validate && echo 'typescript ok'
-test: ## Run tests (in the app container: pdo_sqlite)
-	@docker compose exec -e XDEBUG_MODE=off app vendor/bin/tester tests -C -s
+test: ## Run tests
+	@vendor/bin/tester tests -C -s
 ci: ecs rector stan ts test
 
 assets.dev: ## Run dev npm script

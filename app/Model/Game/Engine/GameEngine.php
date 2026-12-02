@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\Model\Game\Engine;
 
-use App\Model\Game\Room\Player;
+use App\Model\Game\Engine\Exception\IllegalMove;
+use App\Model\Game\Engine\Value\Event;
+use App\Model\Game\Engine\Value\Move;
+use App\Model\Game\Engine\Value\Seats;
+use App\Model\Game\Room\Value\Player;
 
 /**
  * the rules of one game: decide() validates a move into events, apply() folds them into the state, view() projects it for a player

@@ -36,7 +36,7 @@ final readonly class DefaultRunner
 
 		$application->onShutdown[] = function (Application $application, ?\Throwable $e = null): void {
 			header('Content-Length: ' . ob_get_length()); // the length of the gzip'd content
-			Debugger::removeOutputBuffers(null !== $e);
+			Debugger::removeOutputBuffers($e instanceof \Throwable);
 		};
 	}
 }

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 use App\Model\Game\Engine\EventStore;
 use App\Model\Game\Engine\GamePlay;
-use App\Model\Game\Engine\IllegalMove;
-use App\Model\Game\Engine\Move;
-use App\Model\Game\RockPaperScissors\Enum\Hand;
+use App\Model\Game\Engine\Exception\IllegalMove;
+use App\Model\Game\Engine\Value\Move;
 use App\Model\Game\RockPaperScissors\RockPaperScissorsEngine;
+use App\Model\Game\RockPaperScissors\Value\Hand;
 use App\Model\Game\Room\RoomFacade;
 use Tester\Assert;
 use Tests\Support\DuelScenarios;
@@ -55,7 +55,7 @@ test('a move ahead of the opponent is refused and not written', function (): voi
     [$gamePlay, $store] = room(['a' => 'Alice', 'b' => 'Bob']);
     $gamePlay->play($engine, 'r1', 'a', hand('rock'));
     $e = Assert::exception(fn () => $gamePlay->play($engine, 'r1', 'a', hand('paper')), IllegalMove::class);
-    Assert::same('game.notYet', $e->translationKey);
+    Assert::same('rps.notYet', $e->translationKey);
     Assert::count(1, $store->load('r1'));
 });
 
@@ -63,7 +63,7 @@ test('no opponent: refused', function (): void {
     $engine = new RockPaperScissorsEngine();
     [$gamePlay, $store] = room(['a' => 'Alice']);
     $e = Assert::exception(fn () => $gamePlay->play($engine, 'r1', 'a', hand('rock')), IllegalMove::class);
-    Assert::same('game.noOpponent', $e->translationKey);
+    Assert::same('rps.noOpponent', $e->translationKey);
     Assert::same([], $store->load('r1'));
 });
 
@@ -71,7 +71,7 @@ test('unknown hand: refused', function (): void {
     $engine = new RockPaperScissorsEngine();
     [$gamePlay] = room(['a' => 'Alice', 'b' => 'Bob']);
     $e = Assert::exception(fn () => $gamePlay->play($engine, 'r1', 'a', hand('banana')), IllegalMove::class);
-    Assert::same('game.unknownHand', $e->translationKey);
+    Assert::same('rps.unknownHand', $e->translationKey);
 });
 
 test('solo: the computer draws a hand, nothing is stored', function (): void {

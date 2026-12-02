@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Model\Game\RockPaperScissors;
 
-use App\Model\Game\Engine\Event;
+use App\Model\Game\Engine\Exception\IllegalMove;
 use App\Model\Game\Engine\GameEngine;
-use App\Model\Game\Engine\IllegalMove;
-use App\Model\Game\Engine\Move;
-use App\Model\Game\Engine\Seats;
 use App\Model\Game\Engine\State;
-use App\Model\Game\RockPaperScissors\Enum\Hand;
-use App\Model\Game\RockPaperScissors\Enum\Result;
+use App\Model\Game\Engine\Value\Event;
+use App\Model\Game\Engine\Value\Move;
+use App\Model\Game\Engine\Value\Result;
+use App\Model\Game\Engine\Value\Seats;
 use App\Model\Game\RockPaperScissors\Value\DuelState;
+use App\Model\Game\RockPaperScissors\Value\Hand;
 use Random\Randomizer;
 
 /**
@@ -43,13 +43,13 @@ final readonly class RockPaperScissorsEngine implements GameEngine
 
     public function decide(State $state, string $playerId, Move $move): array
     {
-        $hand = Hand::tryFrom((string) ($move->payload['hand'] ?? '')) ?? throw new IllegalMove('game.unknownHand');
-        $opponent = $state->opponent($playerId) ?? throw new IllegalMove('game.noOpponent');
+        $hand = Hand::tryFrom((string) ($move->payload['hand'] ?? '')) ?? throw new IllegalMove('rps.unknownHand');
+        $opponent = $state->opponent($playerId) ?? throw new IllegalMove('rps.noOpponent');
 
         // one move per round: wait until the opponent has played the current round
         $myRound = $state->round($playerId);
         if ($myRound > $state->round($opponent->userId)) {
-            throw new IllegalMove('game.notYet');
+            throw new IllegalMove('rps.notYet');
         }
 
         return [new Event('handChosen', $playerId, [
@@ -73,7 +73,7 @@ final readonly class RockPaperScissorsEngine implements GameEngine
     /**
      * Duel state as seen by $viewerId: the opponent, whether they already played the current round, and their hand once the round is complete.
      */
-    public function view(State $state, string $viewerId): object
+    public function view(State $state, string $viewerId): DuelState
     {
         $opponent = $state->opponent($viewerId);
         if (null === $opponent) {
@@ -87,7 +87,7 @@ final readonly class RockPaperScissorsEngine implements GameEngine
         $myScore = $theirScore = 0;
         foreach ($state->rounds as $hands) {
             if (isset($hands[$me], $hands[$them])) {
-                match (Result::fromGame($hands[$me], $hands[$them])) {
+                match ($hands[$me]->outcome($hands[$them])) {
                     Result::Win => $myScore++,
                     Result::Lose => $theirScore++,
                     Result::Draw => null,

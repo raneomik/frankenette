@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Model\Game\Engine;
 
+use App\Model\Game\Engine\Exception\IllegalMove;
+use App\Model\Game\Engine\Value\Event;
+use App\Model\Game\Engine\Value\Move;
 use App\Model\Game\Room\RoomFacade;
 use Nette;
 

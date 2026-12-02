@@ -82,7 +82,7 @@ final readonly class FrankenphpRunner
         // first exception of a process, and a worker serves many requests
         $template = Debugger::$errorTemplate
             ?? \dirname((string) new \ReflectionClass(Debugger::class)->getFileName()) . '/dist/error.500.phtml';
-        (static fn (bool $logged) => require $template)(null === $logFailure);
+        (static fn (bool $logged) => require $template)(! $logFailure instanceof \Throwable);
     }
 
     private function developmentHandler(Bootstrap $bootstrap): \Closure
@@ -97,12 +97,12 @@ final readonly class FrankenphpRunner
             }
 
             $application = $container->getByType(Application::class);
-            $application->onError[] = function (Application $application, \Throwable $e): void {
+            $application->onError[] = function (Application $application, \Throwable $e): never {
                 Debugger::exceptionHandler($e);
                 exit(0);
             };
 
-            $application->onShutdown[] = function (): void {
+            $application->onShutdown[] = function (): never {
                 gc_collect_cycles();
                 exit(0);
             };

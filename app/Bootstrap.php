@@ -73,7 +73,7 @@ final readonly class Bootstrap
             ->addConfig($configDir . '/services.neon');
 
         // require-dev packages are configured there; absent with composer install --no-dev (prod image)
-        if (self::devPackagesInstalled()) {
+        if ($this->devPackagesInstalled()) {
             $this->configurator->addConfig($configDir . '/dev.neon');
         }
 
@@ -83,7 +83,7 @@ final readonly class Bootstrap
                 // same secret as the one verifying JWTs on the hub side (Caddyfile)
                 'mercureJwtSecret' => (string) getenv('MERCURE_JWT_SECRET'),
                 // e.g. "172.16.0.0/12": reverse proxy network, for an https:// baseUrl
-                'trustedProxies' => self::listFromEnv('TRUSTED_PROXIES'),
+                'trustedProxies' => $this->listFromEnv('TRUSTED_PROXIES'),
                 // Web Push (pwa: push, config/common.neon), off while empty: generate a pair with
                 // php -r 'require "vendor/autoload.php"; print_r(Minishlink\WebPush\VAPID::createVapidKeys());'
                 'vapidPublicKey' => (string) getenv('VAPID_PUBLIC_KEY'),
@@ -94,7 +94,7 @@ final readonly class Bootstrap
     /**
      * Whether composer installed the require-dev packages (false after install --no-dev).
      */
-    private static function devPackagesInstalled(): bool
+    private function devPackagesInstalled(): bool
     {
         return \Composer\InstalledVersions::getRootPackage()['dev'];
     }
@@ -102,7 +102,7 @@ final readonly class Bootstrap
     /**
      * @return list<string>
      */
-    private static function listFromEnv(string $name): array
+    private function listFromEnv(string $name): array
     {
         return array_values(array_filter(
             array_map(trim(...), explode(',', (string) getenv($name))),

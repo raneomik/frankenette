@@ -24,7 +24,7 @@ final class LatteExtension extends Extension
 		    'runnerImageAsset' => $this->runner->imageAsset(...),
 		    'locale' => $this->translator->getLocale(...),
 		    'locales' => fn(): array => $this->translator->getLocalesWhitelist() ?? [],
-		    'tRoot' => fn(string $layout): string => dirname(__DIR__) . '/' . $layout,
+		    'tRoot' => fn(string $layout): string => __DIR__ . '/../' . $layout,
 		    'ogLangForLocale' => fn(string $locale): string => match ($locale) {
 		        'cs' => 'cs_CZ',
 		        'en' => 'en_US',

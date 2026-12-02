@@ -1,55 +1,7 @@
-title: Pierre Papier Ciseaux
-description: "Jouez à Pierre Papier Ciseaux Lézard Spock en ligne, contre un ami ou contre l'ordinateur."
-inviteDescription: "On vous invite à une partie de Pierre Papier Ciseaux Lézard Spock\u202F: ouvrez le lien pour jouer."
-lobbyTitle: Pierre Papier Ciseaux - Salon
 you: Vous
 vs: VS
 computer: Ordinateur
 
-hand:
-    rock: pierre
-    paper: papier
-    scissors: ciseaux
-    lizard: lézard
-    spock: Spock
-
-# tooltip grid, <my hand>.<other hand>: verb and noun both change with the pair (cs: tupí nůžky / drtí ještěra)
-beats:
-    rock:
-        scissors: {verb: "écrase", hand: "les ciseaux"}
-        lizard: {verb: "écrase", hand: "le lézard"}
-    paper:
-        rock: {verb: "recouvre", hand: "la pierre"}
-        spock: {verb: "réfute", hand: "Spock"}
-    scissors:
-        paper: {verb: "coupent", hand: "le papier"}
-        lizard: {verb: "décapitent", hand: "le lézard"}
-    lizard:
-        paper: {verb: "mange", hand: "le papier"}
-        spock: {verb: "empoisonne", hand: "Spock"}
-    spock:
-        scissors: {verb: "écrabouille", hand: "les ciseaux"}
-        rock: {verb: "vaporise", hand: "la pierre"}
-
-beatenBy:
-    rock:
-        paper: {verb: "recouverte\u00A0par", hand: "le papier"}
-        spock: {verb: "vaporisée\u00A0par", hand: "Spock"}
-    paper:
-        scissors: {verb: "découpé\u00A0par", hand: "les ciseaux"}
-        lizard: {verb: "mangé\u00A0par", hand: "le lézard"}
-    scissors:
-        rock: {verb: "écrasés\u00A0par", hand: "la pierre"}
-        spock: {verb: "écrabouillés\u00A0par", hand: "Spock"}
-    lizard:
-        rock: {verb: "écrasé\u00A0par", hand: "la pierre"}
-        scissors: {verb: "décapité\u00A0par", hand: "les ciseaux"}
-    spock:
-        paper: {verb: "réfuté\u00A0par", hand: "le papier"}
-        lizard: {verb: "empoisonné\u00A0par", hand: "le lézard"}
-
-rules: Les règles
-rulesHint: "Cinq mains, chacune en bat deux autres."
 newGame: Commencer une nouvelle partie
 join: Rejoindre un joueur en attente
 cleanAll: Tout nettoyer
@@ -57,25 +9,12 @@ playAgainst: Jouer contre %player%
 
 copyInvite: 📋 Copier le lien d'invitation
 backToLobby: ← Retour au salon
-playHand: "Jouer\u00A0: %hand%"
 previous: Précédent
 next: Suivant
 
 waiting: En attente d'un adversaire…
-ready: prêt
-hiddenHand: main cachée
-draw: "Égalité\u202F! Vous avez joué la même main."
-win: "Gagné\u202F!"
-lose: Perdu.
-hasPlayed: a joué.
-thinking: réfléchit…
 joined: a rejoint la partie.
 playerJoined: %username% a rejoint ta partie
 notification: "Ton adversaire est là, bonne partie\u202F!"
 left: est parti.
-nextRound: Choisissez une main pour jouer la manche suivante.
-soloHint: Choisissez une main pour jouer contre l'ordinateur en attendant.
-
-notYet: Votre adversaire n'a pas encore joué.
-moveIn: Votre coup est enregistré.
 roomGone: "Cette partie n'existe plus\u202F: lancez-en une nouvelle ou rejoignez un joueur en attente."

@@ -8,11 +8,19 @@
     <div class="navbar-center">
         <span class="text-rotate font-bold text-lg duration-10000">
             <span class="justify-items-center">
-                <span>👊 {_'game.hand.rock'|firstUpper}</span>
-                <span>{_'game.hand.paper'|firstUpper} ✋</span>
-                <span>✌️ {_'game.hand.scissors'|firstUpper}</span>
-                <span>{_'game.hand.lizard'|firstUpper} 🤏</span>
-                <span>🖖 {_'game.hand.spock'|firstUpper}</span>
+                {if 'cs' === locale()}
+                    <span>👊 {_'rps.hand.rock'|firstUpper}</span>
+                    <span>{_'rps.hand.scissors'|firstUpper} ✌️</span>
+                    <span>✋ {_'rps.hand.paper'|firstUpper}</span>
+                    <span>🤏 {_'rps.hand.lizard'|firstUpper}</span>
+                    <span>{_'rps.hand.spock'|firstUpper} 🖖</span>
+                {else}
+                    <span>👊 {_'rps.hand.rock'|firstUpper}</span>
+                    <span>{_'rps.hand.paper'|firstUpper} ✋</span>
+                    <span>✌️ {_'rps.hand.scissors'|firstUpper}</span>
+                    <span>{_'rps.hand.lizard'|firstUpper} 🤏</span>
+                    <span>🖖 {_'rps.hand.spock'|firstUpper}</span>
+                {/if}
             </span>
         </span>
     </div>

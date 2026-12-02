@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Model\Game\Room;
+declare(strict_types=1);
+
+namespace App\Model\Game\Room\Value;
 
 readonly class WaitingRoom
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Presentation\Game\RockPaperScissors;
 
-use App\Model\Game\RockPaperScissors\Enum\Hand;
 use App\Model\Game\RockPaperScissors\Value\DuelState;
+use App\Model\Game\RockPaperScissors\Value\Hand;
 use App\Model\Game\RockPaperScissors\Value\RulesMap;
 use App\Presentation\Game\GameTemplate;
 

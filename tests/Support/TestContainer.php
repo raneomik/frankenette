@@ -35,7 +35,10 @@ final class TestContainer
             ]);
 
         $container = $configurator->createContainer(initialize: false);
-        foreach (['http.request' => $httpRequest, 'mercure.broadcasters' => $broadcaster] as $name => $service) {
+        foreach ([
+            'http.request' => $httpRequest,
+            'mercure.broadcasters' => $broadcaster,
+        ] as $name => $service) {
             $container->removeService($name);
             $container->addService($name, $service);
         }

@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Model\Game\RockPaperScissors\Value;
 
-use App\Model\Game\RockPaperScissors\Enum\Hand;
-use App\Model\Game\RockPaperScissors\Enum\Result;
+use App\Model\Game\Engine\Value\Result;
 
 readonly class DuelState
 {
@@ -23,6 +24,8 @@ readonly class DuelState
      */
     public function outcome(): ?Result
     {
-        return $this->mine && $this->revealed ? Result::fromGame($this->mine, $this->revealed) : null;
+        return $this->mine instanceof Hand && $this->revealed instanceof Hand
+            ? $this->mine->outcome($this->revealed)
+            : null;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Presentation\Home;
 
 use App\Model\Exception\TooManyRequestsException;
@@ -62,7 +64,9 @@ final class HomePresenter extends Nette\Application\UI\Presenter
             );
             $this->redrawControl('toasts');
 
-            $this->isAjax() || $this->redirect('this');
+            if (! $this->isAjax()) {
+                $this->redirect('this');
+            }
 
             return;
         }

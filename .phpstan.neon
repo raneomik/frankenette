@@ -7,6 +7,7 @@ parameters:
 
     paths:
         - app
+        - tests
 
     ignoreErrors:
         - identifier: property.uninitializedReadonly

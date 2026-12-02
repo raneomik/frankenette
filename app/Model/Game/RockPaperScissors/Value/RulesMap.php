@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Model\Game\RockPaperScissors\Value;
 
-use App\Model\Game\RockPaperScissors\Enum\Hand;
 use Traversable;
 
 /**

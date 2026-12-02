@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Model\Game\Room\Player;
+use App\Model\Game\Room\Value\Player;
 use App\Model\Game\Room\RoomFacade;
-use App\Model\Game\Room\WaitingRoom;
+use App\Model\Game\Room\Value\WaitingRoom;
 use Tester\Assert;
 use Tests\Support\TestDatabase;
 
@@ -47,23 +47,42 @@ test('players() returns arrival order', function (): void {
     $rooms = new RoomFacade($database);
     $rooms->join('r1', 'rps', 'b', 'Bob', 'p1');
     $rooms->join('r1', 'rps', 'a', 'Alice', 'p2');
-    $database->table('room_players')->where('userId', 'b')->update(['joinedAt' => 2000]);
-    $database->table('room_players')->where('userId', 'a')->update(['joinedAt' => 1000]);
-    Assert::equal([new Player('a', 'Alice', 1000), new Player('b', 'Bob', 2000)], $rooms->players('r1'));
+    $rooms->join('r1', 'rps', 'b', 'Bob', 'p3'); // a reload (or a move) refreshes joinedAt, not the arrival order
+    Assert::same(['b', 'a'], array_map(fn (Player $player): string => $player->userId, $rooms->players('r1')));
 });
 
-test('opponent() is the last other arrival', function (): void {
+test('opponent() is the last other arrival, not the last mover', function (): void {
     $database = TestDatabase::create();
     $rooms = new RoomFacade($database);
     foreach (['a' => 'Alice', 'b' => 'Bob', 'c' => 'Carol'] as $userId => $username) {
         $rooms->join('r1', 'rps', $userId, $username, "p-{$userId}");
     }
-    $database->table('room_players')->where('userId', 'a')->update(['joinedAt' => 1000]);
-    $database->table('room_players')->where('userId', 'b')->update(['joinedAt' => 2000]);
-    $database->table('room_players')->where('userId', 'c')->update(['joinedAt' => 3000]);
-    Assert::equal(new Player('c', 'Carol', 3000), $rooms->opponent('r1', 'a'));
-    Assert::equal(new Player('b', 'Bob', 2000), $rooms->opponent('r1', 'c'));
+    $database->table('room_players')->where('userId', 'b')->update(['joinedAt' => time() + 60]); // b moved last (join() refreshes joinedAt)
+    Assert::same('c', $rooms->opponent('r1', 'a')?->userId);
+    Assert::same('b', $rooms->opponent('r1', 'c')?->userId);
     Assert::null($rooms->opponent('r2', 'a'));
+});
+
+test('opponent() agrees with the last other of players()', function (): void {
+    $database = TestDatabase::create();
+    $rooms = new RoomFacade($database);
+    foreach (['a' => 'Alice', 'b' => 'Bob', 'c' => 'Carol'] as $userId => $username) {
+        $rooms->join('r1', 'rps', $userId, $username, "p-{$userId}");
+    }
+    $rooms->join('r1', 'rps', 'b', 'Bob'); // a move: joinedAt refreshed, arrival order kept
+    $others = array_values(array_filter($rooms->players('r1'), static fn (Player $player): bool => 'a' !== $player->userId));
+    Assert::same(end($others)->userId, $rooms->opponent('r1', 'a')?->userId);
+});
+
+test('isPresent(): in this room, of this game', function (): void {
+    $rooms = new RoomFacade(TestDatabase::create());
+    $rooms->join('r1', 'rps', 'a', 'Alice', 'p1');
+    Assert::true($rooms->isPresent('r1', 'rps', 'a'));
+    Assert::false($rooms->isPresent('r1', 'rps', 'b'));          // not in the room
+    Assert::false($rooms->isPresent('r1', 'tic-tac-toe', 'a'));  // another game's room
+    Assert::false($rooms->isPresent('r2', 'rps', 'a'));          // unknown room
+    $rooms->leave('r1', 'a', 'p1');
+    Assert::false($rooms->isPresent('r1', 'rps', 'a'));
 });
 
 test('a room belongs to one game', function (): void {

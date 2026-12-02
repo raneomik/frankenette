@@ -78,7 +78,7 @@ final readonly class PhpInfoPanel implements Tracy\IBarPanel
 		$css = preg_replace('~@media[^{]*\{(?:[^{}]|\{[^}]*\})*\}~si', '', $css) ?: $css;
 		$css = preg_replace_callback(
 		    '~(^|})\s*([^{@}][^{]*)\{~m',
-		    function ($m) {
+		    function (array $m): string {
 				$selectors = array_map(trim(...), explode(',', $m[2]));
 				$selectors = array_map(
 				    fn($s) => str_starts_with($s, '.phpinfo')

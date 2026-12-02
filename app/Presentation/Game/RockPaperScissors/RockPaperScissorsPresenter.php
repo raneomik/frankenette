@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Presentation\Game\RockPaperScissors;
 
-use App\Model\Game\Engine\IllegalMove;
-use App\Model\Game\Engine\Move;
-use App\Model\Game\RockPaperScissors\Enum\Hand;
+use App\Model\Game\Engine\Exception\IllegalMove;
+use App\Model\Game\Engine\Value\Move;
 use App\Model\Game\RockPaperScissors\RockPaperScissorsEngine;
 use App\Model\Game\RockPaperScissors\RockPaperScissorsState;
 use App\Model\Game\RockPaperScissors\Value\DuelState;
+use App\Model\Game\RockPaperScissors\Value\Hand;
+use App\Model\Game\Room\Value\Player;
 use App\Presentation\Game\GamePresenter;
 use Nette\Application\Attributes\Requires;
 
@@ -64,11 +65,13 @@ final class RockPaperScissorsPresenter extends GamePresenter
         $opponent = $this->rooms->opponent($room, $myId);
 
         // solo while waiting for an opponent: the computer draws a hand, nothing is stored (no rounds or score to mix with the future duel)
-        if (null === $opponent) {
+        if (! $opponent instanceof Player) {
             $this->template->duelState = $this->engine->solo($move, $this->translate('game.computer'));
             $this->redrawControl('opponent');
 
-            $this->isAjax() || $this->redirect('this'); // shortcut: without JS, the redirect loses the solo result; it should go through the session
+            if (! $this->isAjax()) {
+                $this->redirect('this');
+            } // shortcut: without JS, the redirect loses the solo result; it should go through the session
             return;
         }
 
@@ -80,7 +83,10 @@ final class RockPaperScissorsPresenter extends GamePresenter
             $this->flashMessage($this->translate($illegalMove->translationKey), 'warning');
             $this->redrawControl('toasts');
 
-            $this->isAjax() || $this->redirect('this');
+            if (! $this->isAjax()) {
+                $this->redirect('this');
+            }
+
             return;
         }
 
@@ -93,10 +99,12 @@ final class RockPaperScissorsPresenter extends GamePresenter
         ] + $this->streamParams());
 
         // local: confirmation for me only + my opponent card (hand revealed if the round is complete)
-        $this->flashMessage($this->translate('game.moveIn'), 'success');
+        $this->flashMessage($this->translate('rps.moveIn'), 'success');
         $this->redrawControl('toasts');
         $this->redrawControl('opponent');
 
-        $this->isAjax() || $this->redirect('this'); // without JS: Post/Redirect/Get, the signal URL does not stay in the address bar
+        if (! $this->isAjax()) {
+            $this->redirect('this');
+        } // without JS: Post/Redirect/Get, the signal URL does not stay in the address bar
     }
 }

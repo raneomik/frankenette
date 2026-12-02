@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Model\Game\Room;
+namespace App\Model\Game\Room\Value;
 
 final readonly class Player
 {

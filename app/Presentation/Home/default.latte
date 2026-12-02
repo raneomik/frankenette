@@ -73,8 +73,8 @@
 
                     {capture $repoLink}
                         <a href="//github.com/contributte/demo-frankenphp"
-                            target="_blank"
-                            class="inline-flex items-center gap-1 text-primary underline hover:no-underline"
+                           target="_blank"
+                           class="inline-flex items-center gap-1 text-primary underline hover:no-underline"
                         >
                             contributte/demo-frankenphp
                             {include tRoot('_icon/github.svg.latte'), class: 'size-4'}
@@ -91,26 +91,28 @@
         </div>
     </div>
 
-    <div class="flex justify-center text-center mt-10 mb-5">
-        <div class="grid grid-cols-1 gap-4">
-            <a n:href=":Game:RockPaperScissors:default" class="btn btn-primary btn-lg">
-                {_'home.play'}
-            </a>
-
-            <p class="mt-4 text-xs tracking-widest uppercase opacity-60">{_'home.demos'}</p>
-            <p class="text-xs tracking-widest opacity-60">⚠️{_'home.liveWarning'}</p>
-
-            <a n:href="Home:default" target="_blank" class="link link-hover inline-block py-2">
+    <div class="flex justify-center text-center mt-10">
+        <div class="grid grid-cols-2 gap-y-7 gap-x-3 gap-4">
+            <p class="col-span-2 text-xs tracking-widest uppercase opacity-60">{_'home.demos'}</p>
+            <p class="col-span-2 text-xs tracking-widest opacity-60">⚠️{_'home.liveWarning'}</p>
+            <a class="col-span-2 link link-hover inline-block" n:href="Home:default" target="_blank">
                 {_'home.newTab'}
             </a>
 
             <a n:href="dispatch!" rel="nofollow" class="btn btn-dash ajax">
                 {_'home.toastAll'}
             </a>
-
-
             <a n:href="dispatch! 'turbo'" rel="nofollow" class="btn btn-dash ajax">
                 {_'home.toastTurbo'}
+            </a>
+
+            <p class="col-span-2 text-xs tracking-widest uppercase opacity-60">{_'home.games'}</p>
+
+            <a n:href=":Game:RockPaperScissors:default" class="btn btn-primary">
+                {_'home.play'}
+            </a>
+            <a n:href=":Game:TicTacToe:default" class="btn btn-secondary">
+                {_'home.playTicTacToe'}
             </a>
         </div>
     </div>

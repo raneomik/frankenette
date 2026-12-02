@@ -4647,12 +4647,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/tracy-dark-mode.git",
-                "reference": "4cf23f6c6b88846e2e81c71af92770e8e0aea70a"
+                "reference": "9d27ffd5cebdcd460263703a25c159581cdff0cb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/tracy-dark-mode/zipball/4cf23f6c6b88846e2e81c71af92770e8e0aea70a",
-                "reference": "4cf23f6c6b88846e2e81c71af92770e8e0aea70a",
+                "url": "https://api.github.com/repos/raneomik/tracy-dark-mode/zipball/9d27ffd5cebdcd460263703a25c159581cdff0cb",
+                "reference": "9d27ffd5cebdcd460263703a25c159581cdff0cb",
                 "shasum": ""
             },
             "require": {
@@ -4701,8 +4701,8 @@
                 "issues": "https://github.com/raneomik/tracy-dark-mode/issues",
                 "source": "https://github.com/raneomik/tracy-dark-mode/tree/main"
             },
-            "time": "2026-11-11T00:11:02+00:00",
-            "published-time": "2026-11-11T00:11:15+00:00"
+            "time": "2026-12-01T01:14:34+00:00",
+            "published-time": "2026-12-01T01:14:46+00:00"
         },
         {
             "name": "rector/rector",
@@ -4710,12 +4710,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "3a2285ef9a38faac5399650755dc047726947db2"
+                "reference": "88fbba0cd5e72f5056cfd4bda13f7043084f7f16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/3a2285ef9a38faac5399650755dc047726947db2",
-                "reference": "3a2285ef9a38faac5399650755dc047726947db2",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/88fbba0cd5e72f5056cfd4bda13f7043084f7f16",
+                "reference": "88fbba0cd5e72f5056cfd4bda13f7043084f7f16",
                 "shasum": ""
             },
             "require": {
@@ -4760,8 +4760,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T17:05:42+00:00",
-            "published-time": "2026-11-30T17:05:49+00:00"
+            "time": "2026-11-30T22:34:54+00:00",
+            "published-time": "2026-11-30T22:35:01+00:00"
         },
         {
             "name": "symfony/thanks",

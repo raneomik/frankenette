@@ -1,12 +1,12 @@
-{parameters App\Model\Game\RockPaperScissors\Enum\Hand $hand, array $rulesMap}
+{parameters App\Model\Game\RockPaperScissors\Value\Hand $hand, array $rulesMap}
 
 <template data-tip>
     <div class="text-center p-3">
-    <p class="font-bold mb-3">{_"game.hand.{$hand->value}"|firstUpper}</p>
+    <p class="font-bold mb-3">{_"rps.hand.{$hand->value}"|firstUpper}</p>
     {foreach $rulesMap as $rule}
         <div n:if="$rule->player === $hand" class="grid grid-cols-3 items-center justify-center-safe">
             {var $textColor = $rule->isAWin() ? 'text-success': 'text-error'}
-            {var $verb = 'game.' . ($rule->isAWin() ? 'beats' : 'beatenBy')}
+            {var $verb = 'rps.' . ($rule->isAWin() ? 'beats' : 'beatenBy')}
             {var $state = $verb . ".{$rule->player->value}.{$rule->opponent->value}"}
             <span class="text-end {$textColor}">{_"$state.verb"|firstUpper}</span>
             <span class="text-3xl">{$rule->opponent->emoji()}</span>

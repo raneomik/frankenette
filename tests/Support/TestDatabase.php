@@ -37,7 +37,7 @@ final class TestDatabase
         $files = glob(__DIR__ . '/../../db/migrations/*.sql') ?: [];
         sort($files);
         foreach ($files as $file) {
-            $version = strstr(basename($file), '_', true);
+            $version = strstr(basename($file), '_', before_needle: true);
             if ((null !== $until && $version > $until) || (null !== $after && $version <= $after)) {
                 continue;
             }

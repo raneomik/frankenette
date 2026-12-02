@@ -6,7 +6,9 @@ poweredBy: Využívá rozšíření
 devMode: v režimu dev/debug
 madePossible: 'Vzniklo díky projektu %repo% – děkujeme, %author%!'
 play: "👊 Hrát Kámen, nůžky, papír 🖖"
+playTicTacToe: "❌ Hrát piškvorky ⭕"
 demos: Živé ukázky
+games: Hry
 liveWarning: toasty se objeví u každého kdo právě navštěvuje tuto stránku
 codePieces: trocha kódu
 newTab: Otevřete novou kartu a sledujte živé aktualizace ↗

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Model\Game\Engine;
+namespace App\Model\Game\Engine\Value;
 
 /**
  * a fact of the game, appended to game_events and replayed to rebuild the state

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use App\Model\Game\Engine\EventStore;
 use App\Model\Game\Engine\GamePlay;
-use App\Model\Game\Engine\IllegalMove;
-use App\Model\Game\Engine\Move;
+use App\Model\Game\Engine\Exception\IllegalMove;
+use App\Model\Game\Engine\Value\Move;
 use App\Model\Game\Room\RoomFacade;
 use Tester\Assert;
 use Tests\Support\CounterEngine;

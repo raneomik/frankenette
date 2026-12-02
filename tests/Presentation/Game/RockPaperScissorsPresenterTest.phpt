@@ -10,6 +10,7 @@ use Nette\Application\BadRequestException;
 use Tester\Assert;
 use Tester\DomQuery;
 use Tests\Support\TestClient;
+use Tests\Support\TestContainer;
 use Tests\Support\TestResult;
 
 require __DIR__ . '/../../bootstrap.php';
@@ -98,4 +99,56 @@ test('B leaves: A goes back to waiting, without B as opponent', function (): voi
     $left = sent($b->signal('leave', ['room' => $room, 'page' => $query['page']]), 'left.stream.latte');
     Assert::count(1, $left);
     Assert::null($left[0]['params']['state']->opponent);
+});
+
+/**
+ * events written for a room (all games share game_events)
+ */
+function events(string $room): int
+{
+    $statement = new PDO('sqlite:' . TestContainer::database())->prepare('SELECT COUNT(*) FROM game_events WHERE room = ?');
+    $statement->execute([$room]);
+
+    return (int) $statement->fetchColumn();
+}
+
+test('a move from someone not in the room: back to the lobby, nothing played', function (): void {
+    $a = new TestClient('a', 'Alice');
+    $b = new TestClient('b', 'Bob');
+    $room = newRoom($a);
+    $a->request('game', ['room' => $room]);
+    $b->request('game', ['room' => $room]);
+
+    $outsider = new TestClient('c', 'Carol')->signal('play', ['room' => $room, 'hand' => 'rock'], ajax: false);
+    Assert::match('~^http://localhost/rock-paper-scissors/(\?_fid=\w+)?$~', (string) $outsider->redirectUrl());
+    Assert::same([], sent($outsider, 'played.stream.latte'));
+    Assert::same(0, events($room));
+});
+
+test("a move into another game's room: refused, nothing written", function (): void {
+    $ticTacToe = new TestClient('a', 'Alice', 'Game:TicTacToe');
+    $href = (string) DomQuery::fromHtml($ticTacToe->request('default')->html())->find('a.btn-primary')[0]['href'];
+    $room = explode('/', $href)[2];
+    $ticTacToe->request('game', ['room' => $room]);
+    new TestClient('b', 'Bob', 'Game:TicTacToe')->request('game', ['room' => $room]);
+
+    // Alice is in the room, as a tic-tac-toe player: the rock-paper-scissors page refuses her move there
+    $rps = new TestClient('a', 'Alice')->signal('play', ['room' => $room, 'hand' => 'rock'], ajax: false);
+    Assert::notNull($rps->redirectUrl());
+    Assert::same(0, events($room));
+});
+
+test('leave! from a presence already gone: no error', function (): void {
+    $result = new TestClient('a', 'Alice')->signal('leave', ['room' => 'never-issued', 'page' => 'p1'], ajax: false);
+    Assert::null($result->exception);
+    Assert::null($result->redirectUrl());
+});
+
+test('translations: no raw key on the lobby and game pages', function (): void {
+    $a = new TestClient('a', 'Alice');
+    $room = newRoom($a);
+    foreach ([$a->request('default'), $a->request('game', ['room' => $room])] as $page) {
+        Assert::notContains('game.', $page->html());
+        Assert::notContains('rps.', $page->html());
+    }
 });

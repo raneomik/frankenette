@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Presentation\Game;
 
-use App\Model\Game\Room\WaitingRoom;
+use App\Model\Game\Room\Value\WaitingRoom;
 use Nette;
 use Tracy\Debugger;
 

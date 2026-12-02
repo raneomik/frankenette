@@ -61,7 +61,10 @@ and the abstract `App\Presentation\Game\GamePresenter`. A new game brings three 
 3. **Templates** next to the presenter: `@layout.latte`, `default.latte`, `game.latte` and `template/*.stream.latte`
    (`joined`, `left`, `played`, `waitingRooms`), plus a route in `App\Core\RouterFactory`.
 
-`tests/Support/CounterEngine.php` is the smallest engine; `RockPaperScissorsEngine` the real one.
+`tests/Support/CounterEngine.php` is the smallest engine; `RockPaperScissorsEngine` a simultaneous one,
+`TicTacToeEngine` a turn-based one (stable seats, matches via `matchNumber`, a computer opponent decided in `decide()`).
+A presenter can override `arrived()` to react to a player entering the room. Translations: `game.*` for the shared
+room strings, one domain per game (`rps.*`, `tictactoe.*`).
 
 ## License
 

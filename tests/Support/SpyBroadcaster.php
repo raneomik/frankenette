@@ -35,7 +35,11 @@ final class SpyBroadcaster implements BroadcasterInterface
     public function broadcast(array|string $topics, array|object|string $data, array $options = [], ?string $template = null): string
     {
         foreach ((array) $topics as $topic) {
-            $this->sent[] = ['topic' => $topic, 'params' => (array) $data, 'template' => (string) $template];
+            $this->sent[] = [
+                'topic' => $topic,
+                'params' => (array) $data,
+                'template' => (string) $template,
+            ];
         }
 
         return '';

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Model\Game\RockPaperScissors;
 
 use App\Model\Game\Engine\State;
-use App\Model\Game\RockPaperScissors\Enum\Hand;
-use App\Model\Game\Room\Player;
+use App\Model\Game\RockPaperScissors\Value\Hand;
+use App\Model\Game\Room\Value\Player;
 
 final readonly class RockPaperScissorsState implements State
 {
