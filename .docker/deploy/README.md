@@ -96,7 +96,7 @@ The project itself is not copied to the VPS: the code ships in the image pulled 
 machine; afterwards the workflow keeps them in sync (see Deploy files below):
 
 ```sh
-scp .docker/deploy/{compose.yaml,deploy.sh,litestream.yml,app.env.example,litestream.env.example} \
+scp .docker/deploy/{compose.yaml,deploy.sh,indexnow.sh,litestream.yml,app.env.example,litestream.env.example} \
   <you>@your-vps.example:<dir>/
 ```
 
@@ -146,7 +146,7 @@ What the workflow does, and why:
 
 ## Deploy files
 
-Before each deployment, the workflow rsyncs this folder (`compose.yaml`, `deploy.sh`,
+Before each deployment, the workflow rsyncs this folder (`compose.yaml`, `deploy.sh`, `indexnow.sh`,
 `litestream.yml`, the `*.example` files) into `<dir>`, then runs `deploy.sh`:
 
 - the `deploy.sh` that runs is the one of the version being deployed, even when it changes the

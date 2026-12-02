@@ -37,6 +37,9 @@
         <meta name="twitter:card" content="summary_large_image">
     {/block}
     {block meta}{/block}
+    {* audience measurement, no cookie (Umami): the origin of scriptUrl must be in CSP_ANALYTICS_ORIGIN *}
+    {var $umami = umami()}
+    <script n:if="$umami" defer src="{$umami['scriptUrl']}" data-website-id="{$umami['websiteId']}"></script>
 
 </head>
 

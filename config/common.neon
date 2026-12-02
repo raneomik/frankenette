@@ -52,7 +52,7 @@ latte:
     strictTypes: yes
     strictParsing: yes
     extensions:
-        - App\Presentation\Accessory\LatteExtension(%runner%)
+        - App\Presentation\Accessory\LatteExtension(%runner%, umamiScriptUrl: %umamiScriptUrl%, umamiWebsiteId: %umamiWebsiteId%)
 
 translation:
     locales:
