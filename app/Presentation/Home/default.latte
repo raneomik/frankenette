@@ -91,11 +91,11 @@
         </div>
     </div>
 
-    <div class="flex justify-center text-center mt-10">
-        <div class="grid grid-cols-2 gap-y-7 gap-x-3 gap-4">
-            <p class="col-span-2 text-xs tracking-widest uppercase opacity-60">{_'home.demos'}</p>
-            <p class="col-span-2 text-xs tracking-widest opacity-60">⚠️{_'home.liveWarning'}</p>
-            <a class="col-span-2 link link-hover inline-block" n:href="Home:default" target="_blank">
+    <div class="flex justify-center text-center my-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-7 gap-x-3 gap-4">
+            <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-60">{_'home.demos'}</p>
+            <p class="sm:col-span-2 text-xs tracking-widest opacity-60">⚠️{_'home.liveWarning'}</p>
+            <a class="sm:col-span-2 link link-hover inline-block" n:href="Home:default" target="_blank">
                 {_'home.newTab'}
             </a>
 
@@ -106,7 +106,7 @@
                 {_'home.toastTurbo'}
             </a>
 
-            <p class="col-span-2 text-xs tracking-widest uppercase opacity-60">{_'home.games'}</p>
+            <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-60 mt-3">{_'home.games'}</p>
 
             <a n:href=":Game:RockPaperScissors:default" class="btn btn-primary">
                 {_'home.play'}
