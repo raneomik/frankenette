@@ -7,6 +7,8 @@ namespace App\Presentation\Accessory;
 use App\Core\Runner\RunnerType;
 use Contributte\Translation\Translator;
 use Latte\Extension;
+use Latte\Runtime\Html;
+use Nette\Utils\Html as El;
 
 final class LatteExtension extends Extension
 {
@@ -28,12 +30,7 @@ final class LatteExtension extends Extension
 		    'locales' => fn(): array => $this->translator->getLocalesWhitelist() ?? [],
 		    'tRoot' => fn(string $layout): string => __DIR__ . '/../' . $layout,
 		    // null while UMAMI_SCRIPT_URL / UMAMI_WEBSITE_ID are not both set: no tracker
-		    'umami' => fn(): ?array => '' !== $this->umamiScriptUrl && '' !== $this->umamiWebsiteId
-		        ? [
-		            'scriptUrl' => $this->umamiScriptUrl,
-		            'websiteId' => $this->umamiWebsiteId,
-		        ]
-		        : null,
+		    'umamiScript' => $this->umamiScript(...),
 		    'ogLangForLocale' => fn(string $locale): string => match ($locale) {
 		        'cs' => 'cs_CZ',
 		        'en' => 'en_US',
@@ -42,4 +39,21 @@ final class LatteExtension extends Extension
 		    },
 		];
 	}
+
+    private function umamiScript(): string|Html
+    {
+        $hasConfig = '' !== $this->umamiScriptUrl && '' !== $this->umamiWebsiteId;
+
+        if (false === $hasConfig) {
+            return '';
+        }
+
+        $statsScript = El::el('script', [
+            'src' => $this->umamiScriptUrl,
+            'data-website-id' => $this->umamiWebsiteId,
+        ]);
+        $statsScript->defer(val: true); // @phpstan-ignore argument.unknown
+
+        return new Html($statsScript);
+    }
 }
