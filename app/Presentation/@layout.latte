@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    {* before any paint, so a full reload does not flash the default theme (x-theme-switch keeps it in sync) *}
-    <script>try { if (localStorage.theme === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
-{*    <link rel="icon" n:asset?="runnerIconAsset()" type="image/x-icon">*}
+    {* blocking on purpose: sets the theme before any paint *}
+    <script n:asset="staticJs:theme"></script>
+
     <link rel="icon" n:asset?="favicon:app" type="image/x-icon">
+
     {* PWA (nette-pwa): manifest, theme color, Web Push settings; installing the app is what enables Web Push on iOS *}
     {pwaHead()}
 
@@ -37,9 +38,9 @@
         <meta name="twitter:card" content="summary_large_image">
     {/block}
     {block meta}{/block}
+
     {* audience measurement, no cookie (Umami): the origin of scriptUrl must be in CSP_ANALYTICS_ORIGIN *}
-    {var $umami = umami()}
-    <script n:if="$umami" defer src="{$umami['scriptUrl']}" data-website-id="{$umami['websiteId']}"></script>
+    {umamiScript()}
 
 </head>
 

@@ -6,7 +6,7 @@ poweredBy: Powered by the extensions
 devMode: in dev/debug mode
 madePossible: 'Made possible by %repo% – huge thanks to %author%'
 play: 👊 Play Rock Paper Scissors 🖖
-playTicTacToe: ❌ Play Tic-Tac-Toe ⭕
+playTicTacToe: %cross% Play Tic-Tac-Toe %round%
 demos: Live demos
 games: Games
 codePieces: pieces of code

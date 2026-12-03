@@ -42,6 +42,7 @@ async function subscribe(subUrl: URL) {
             console.error("Error fetching data from Turbo endpoint:", error);
         });
 }
+
 function setupTurboClient(mercureUrl: string, mercureJWTToken: string) {
     const eventSource = new EventSourcePolyfill(mercureUrl, {
         headers: {
@@ -57,7 +58,7 @@ function setupTurboClient(mercureUrl: string, mercureJWTToken: string) {
     eventSource.onopen = () => document.dispatchEvent(new Event('mercure:open'));
 
     eventSource.onerror = (event: SseEvent) => {
-        console.error("Mercure connection error: ", event); // the polyfill types declare no error field
+        console.warn("Mercure connection error: ", event); // the polyfill types declare no error field
 
         Turbo.disconnectStreamSource(eventSource);
     }

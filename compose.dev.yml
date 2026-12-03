@@ -6,6 +6,9 @@ services:
             - ${XDEBUG_PORT:-9003}:9003
         environment:
             CADDY_DEBUG: "debug"
+            # the Tracy bar runs an inline script, different on every request; its hot reload panel
+            # (raneomik/nette-mercure) loads frankenphp-hot-reload from jsDelivr
+            CSP_SCRIPT_SRC_EXTRA: "'unsafe-inline' https://cdn.jsdelivr.net"
             # Xdebug
             XDEBUG_SESSION: 1
             XDEBUG_CONFIG: "idekey=docker"

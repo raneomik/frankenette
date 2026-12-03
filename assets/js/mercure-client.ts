@@ -24,6 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 
 	eventSource.onerror = event => {
-		console.error("Mercure connection error:", event);
+		console.warn("Mercure connection lost, reconnecting:", event); // EventSource retries by itself
 	}
 });
