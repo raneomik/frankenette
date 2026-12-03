@@ -1,6 +1,6 @@
 import nette from '@nette/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, transformWithEsbuild } from 'vite';
 import {viteStaticCopy} from "vite-plugin-static-copy";
 
 export default defineConfig({
@@ -13,6 +13,13 @@ export default defineConfig({
             targets: [
                 { src: 'img/*', dest: '' },
                 { src: 'favicon/*', dest: '' },
+                // plain scripts outside the bundle (n:asset static:…, ?v= versioning), minified
+                {
+                    src: 'js/static/*.js',
+                    dest: '',
+                    transform: async (content, filename) =>
+                        (await transformWithEsbuild(content, filename, { minify: true })).code,
+                },
             ]
         })
 	],

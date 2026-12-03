@@ -118,8 +118,14 @@
             <a n:href=":Game:RockPaperScissors:default" class="btn btn-primary">
                 {_'home.play'}
             </a>
+            {capture $cross}
+                {include tRoot('_icon/tttMark.svg.latte'), symbol: X, size: 'size-5 shrink-0', color: 'text-error'}
+            {/capture}
+            {capture $round}
+                {include tRoot('_icon/tttMark.svg.latte'), symbol: O, size: 'size-5 shrink-0', color: 'text-error'}
+            {/capture}
             <a n:href=":Game:TicTacToe:default" class="btn btn-secondary">
-                {_'home.playTicTacToe'}
+                {_'home.playTicTacToe', [cross => $cross, round => $round]|noescape}
             </a>
         </div>
     </div>

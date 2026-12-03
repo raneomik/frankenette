@@ -6,10 +6,20 @@
 
 {block navbarContent}
     <div class="navbar-center">
-        <span class="text-rotate font-bold text-lg duration-5000">
+        <span class="text-rotate font-bold text-lg duration-8000">
             <span class="justify-items-center">
                 <span>{_'tictactoe.title'|firstUpper}</span>
-                <span class="font-bold text-lg" aria-hidden="true">❌ ⭕ ❌</span>
+                <span class="inline-flex" aria-hidden="true">
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: X, size: 'size-5 shrink-0'}
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: O, size: 'size-5 shrink-0'}
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: X, size: 'size-5 shrink-0'}
+                </span>
+                <span>{_'tictactoe.title'|firstUpper}</span>
+                <span class="inline-flex" aria-hidden="true">
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: O, size: 'size-5 shrink-0'}
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: X, size: 'size-5 shrink-0'}
+                    {include tRoot('_icon/tttMark.svg.latte'), symbol: O, size: 'size-5 shrink-0'}
+                </span>
             </span>
         </span>
     </div>
