@@ -12,18 +12,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	mercureUrl = mercureUrlHolder.dataset.mercureUrl as string;
 
-	const eventSource = new EventSource(mercureUrl, {
-		withCredentials: true
-	});
-
 	const placeholders = document.querySelectorAll("[data-mercure]");
-	eventSource.onmessage = event => {
-		for (const placeholder of placeholders) {
-			placeholder.innerHTML = event.data;
-		}
-	}
+	let eventSource: EventSource | null = null;
 
-	eventSource.onerror = event => {
-		console.warn("Mercure connection lost, reconnecting:", event); // EventSource retries by itself
-	}
+	const open = () => {
+		eventSource = new EventSource(mercureUrl, {
+			withCredentials: true
+		});
+
+		eventSource.onmessage = event => {
+			for (const placeholder of placeholders) {
+				placeholder.innerHTML = event.data;
+			}
+		}
+
+		eventSource.onerror = event => {
+			console.warn("Mercure connection lost, reconnecting:", event); // EventSource retries by itself
+		}
+	};
+
+	open();
+
+	// an open stream keeps the page out of the back/forward cache: closed on the way out, reopened on the way back
+	window.addEventListener('pagehide', () => eventSource?.close());
+	window.addEventListener('pageshow', event => {
+		if (event.persisted) {
+			open();
+		}
+	});
 });

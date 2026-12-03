@@ -14,7 +14,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         subUrl.searchParams.append('topics[]', topicToListenTo);
     });
 
-    await subscribe(subUrl)
+    await subscribe(subUrl);
+
+    // restored from the back/forward cache: the stream was closed on pagehide, open a new one (fresh JWT)
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            void subscribe(subUrl);
+        }
+    });
 });
 
 async function subscribe(subUrl: URL) {
@@ -63,9 +70,8 @@ function setupTurboClient(mercureUrl: string, mercureJWTToken: string) {
         Turbo.disconnectStreamSource(eventSource);
     }
 
-    document.onclose = () => {
-        console.info("Bye !");
-        Turbo.disconnectStreamSource(eventSource);
-        eventSource.close();
-    };
+    // "document.onclose" does not exist: pagehide fires on every way out (link, back, tab closed, bfcache).
+    // Closing here is an abort, which the polyfill ignores, instead of a broken stream it logs as an error;
+    // and an open stream keeps the page out of the back/forward cache.
+    window.addEventListener('pagehide', () => eventSource.close(), {once: true});
 }
