@@ -123,6 +123,9 @@ assets:
         img:
             path: assets/img
             extension: [png, jpg, jpeg, gif, svg, webp]
+        staticJs:
+            path: assets/js/static
+            extension: [js]
 
 tracy:
     strictMode: yes

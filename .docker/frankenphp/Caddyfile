@@ -37,9 +37,8 @@
         # Report-Only first (violations in the browser console): once clean, set
         # CSP_HEADER=Content-Security-Policy to enforce it, no rebuild needed.
         # CSP_ANALYTICS_ORIGIN (e.g. https://stats.raneomik.fr): the Umami tracker, script + collect requests; empty = none
-        # sha256: the theme script inlined in app/Presentation/@layout.latte (recompute if it changes:
-        # printf '%s' "<script body>" | openssl dgst -sha256 -binary | base64)
-        {$CSP_HEADER:Content-Security-Policy-Report-Only} "default-src 'self'; script-src 'self' 'sha256-lPKygQAghhlzI+DppV06MjI5u6ZtDM6HKHlcWxeHWXU=' {$CSP_ANALYTICS_ORIGIN:}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' {$CSP_ANALYTICS_ORIGIN:}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        # CSP_SCRIPT_SRC_EXTRA: added to script-src, e.g. 'unsafe-inline' in dev for the Tracy bar (compose.dev.yml)
+        {$CSP_HEADER:Content-Security-Policy-Report-Only} "default-src 'self'; script-src 'self' {$CSP_ANALYTICS_ORIGIN:} {$CSP_SCRIPT_SRC_EXTRA:}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' {$CSP_ANALYTICS_ORIGIN:}; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     }
 
     mercure {
@@ -74,6 +73,9 @@
     php @frontController {
         {$FRANKENPHP_SITE_CONFIG}
     }
+
+    # on the fly for text responses (HTML, JS, CSS, JSON, SVG...); the edge proxy passes it through
+    encode zstd br gzip
 
     # every URL under /assets changes with its content (Vite hash, or ?v=<mtime> from Nette Assets):
     # never revalidate. A file linked there without n:asset / {asset} would stay stale for a year.
