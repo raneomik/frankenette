@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f44a30bafc5122220559747ece6c740d",
+    "content-hash": "d4b1cb6722c4f432ab5ed5cd0a632a57",
     "packages": [
         {
             "name": "brick/math",
@@ -220,16 +220,16 @@
         },
         {
             "name": "latte/latte",
-            "version": "v3.1.10",
+            "version": "v3.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/latte.git",
-                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043"
+                "reference": "72c91b8558ca0deba79ea6119c3c2d7a1d393983"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/latte/zipball/07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
-                "reference": "07669617ba91e3d1f4f754bdf3a6796c8cd0b043",
+                "url": "https://api.github.com/repos/nette/latte/zipball/72c91b8558ca0deba79ea6119c3c2d7a1d393983",
+                "reference": "72c91b8558ca0deba79ea6119c3c2d7a1d393983",
                 "shasum": ""
             },
             "require": {
@@ -302,10 +302,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/latte/issues",
-                "source": "https://github.com/nette/latte/tree/v3.1.10"
+                "source": "https://github.com/nette/latte/tree/v3.1.11"
             },
-            "time": "2026-11-23T02:24:09+00:00",
-            "published-time": "2026-11-23T02:26:15+00:00"
+            "time": "2026-12-02T15:31:23+00:00",
+            "published-time": "2026-12-02T15:34:09+00:00"
         },
         {
             "name": "lcobucci/jwt",
@@ -2674,6 +2674,91 @@
             "published-time": "2026-11-30T21:04:54+00:00"
         },
         {
+            "name": "raneomik/nette-rate-limiter",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/nette-rate-limiter.git",
+                "reference": "534434ae342d32f578f9fef8cfd3f13823598a2c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/nette-rate-limiter/zipball/534434ae342d32f578f9fef8cfd3f13823598a2c",
+                "reference": "534434ae342d32f578f9fef8cfd3f13823598a2c",
+                "shasum": ""
+            },
+            "require": {
+                "nette/application": "^3.2",
+                "nette/di": "^3.2",
+                "nette/http": "^3.3",
+                "nette/schema": "^1.3",
+                "php": ">=8.3",
+                "symfony/lock": "^7.4 || ^8.0",
+                "symfony/rate-limiter": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.8",
+                "latte/latte": "^3.1",
+                "nette/bootstrap": "^3.3",
+                "nette/security": "^3.2",
+                "nette/tester": "^2.6",
+                "phpro/grumphp": "^2.23",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpdoc-parser": "^2.3",
+                "phpstan/phpstan-nette": "^2.0",
+                "psr/cache": "^3.0",
+                "raneomik/infection-tester-adapter": "^0.3.3",
+                "rector/rector": "^2.7",
+                "symplify/easy-coding-standard": "^13.3",
+                "tomasvotruba/type-coverage": "^2.2.0|^2.3",
+                "tracy/tracy": "^2.12"
+            },
+            "suggest": {
+                "ext-apcu": "Default storage: counters shared by every thread/worker of one PHP instance; without it, files in %tempDir%",
+                "ext-sysvsem": "Default lock (semaphore); without it, the lock falls back to files in %tempDir%",
+                "nette/security": "To count per logged-in user (key: user)",
+                "tracy/tracy": "To see the limiters hit by a request in the Tracy panel"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "nette": {
+                    "di-extensions": {
+                        "rateLimiter": {
+                            "args": [
+                                "%debugMode%"
+                            ],
+                            "class": "Raneomik\\NetteRateLimiter\\Bridge\\DI\\RateLimiterExtension"
+                        }
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Raneomik\\NetteRateLimiter\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "🚦 Nette Rate Limiter Extension: nette wrapper around https://github.com/symfony/rate-limiter",
+            "homepage": "https://github.com/raneomik/nette-rate-limiter",
+            "keywords": [
+                "apcu",
+                "nette-extension",
+                "rate-limit",
+                "rate-limiter",
+                "throttle"
+            ],
+            "support": {
+                "issues": "https://github.com/raneomik/nette-rate-limiter/issues",
+                "source": "https://github.com/raneomik/nette-rate-limiter/tree/main"
+            },
+            "time": "2026-12-02T23:01:55+00:00",
+            "published-time": "2026-12-02T23:02:04+00:00"
+        },
+        {
             "name": "spomky-labs/base64url",
             "version": "v2.0.4",
             "source": {
@@ -3345,6 +3430,93 @@
             "published-time": "2026-11-28T12:13:01+00:00"
         },
         {
+            "name": "symfony/lock",
+            "version": "v8.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/lock.git",
+                "reference": "39862b1c3fe5d874ba4f6979ace2f06791df0524"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/lock/zipball/39862b1c3fe5d874ba4f6979ace2f06791df0524",
+                "reference": "39862b1c3fe5d874ba4f6979ace2f06791df0524",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4.1",
+                "psr/log": "^1|^2|^3"
+            },
+            "conflict": {
+                "doctrine/dbal": "<4.3",
+                "symfony/config": "<8.2",
+                "symfony/dependency-injection": "<8.2"
+            },
+            "require-dev": {
+                "doctrine/dbal": "^4.3",
+                "predis/predis": "^1.1|^2.0",
+                "symfony/config": "^8.2",
+                "symfony/dependency-injection": "^8.2",
+                "symfony/serializer": "^6.4|^7.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\Lock\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Jérémy Derussé",
+                    "email": "jeremy@derusse.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Creates and manages locks, a mechanism to provide exclusive access to a shared resource",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "cas",
+                "flock",
+                "locking",
+                "mutex",
+                "redlock",
+                "semaphore"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/lock/tree/v8.2.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-11-23T15:03:02+00:00",
+            "published-time": "2026-11-28T12:12:44+00:00"
+        },
+        {
             "name": "symfony/mercure",
             "version": "v0.9.0",
             "source": {
@@ -3431,6 +3603,78 @@
             ],
             "time": "2026-10-07T21:19:29+00:00",
             "published-time": "2026-10-07T21:19:41+00:00"
+        },
+        {
+            "name": "symfony/options-resolver",
+            "version": "v8.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/options-resolver.git",
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/options-resolver/zipball/0a2aa769aced59924bbf5a370aa3def83c836a0f",
+                "reference": "0a2aa769aced59924bbf5a370aa3def83c836a0f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4.1",
+                "symfony/deprecation-contracts": "^2.5|^3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\OptionsResolver\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Fabien Potencier",
+                    "email": "fabien@symfony.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides an improved replacement for the array_replace PHP function",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "config",
+                "configuration",
+                "options"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/options-resolver/tree/v8.2.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-11-06T11:00:24+00:00",
+            "published-time": "2026-11-28T12:11:55+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -3770,6 +4014,88 @@
             ],
             "time": "2026-09-25T15:50:05+00:00",
             "published-time": "2026-09-30T10:23:43+00:00"
+        },
+        {
+            "name": "symfony/rate-limiter",
+            "version": "v8.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/rate-limiter.git",
+                "reference": "6209db3276e7ddd64ad6715dbb83eaa3792ce021"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/rate-limiter/zipball/6209db3276e7ddd64ad6715dbb83eaa3792ce021",
+                "reference": "6209db3276e7ddd64ad6715dbb83eaa3792ce021",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4.1",
+                "symfony/options-resolver": "^7.4|^8.0"
+            },
+            "conflict": {
+                "symfony/config": "<8.2",
+                "symfony/dependency-injection": "<8.2"
+            },
+            "require-dev": {
+                "psr/cache": "^1.0|^2.0|^3.0",
+                "symfony/cache": "^7.4.8|^8.0.8",
+                "symfony/config": "^8.2",
+                "symfony/dependency-injection": "^8.2",
+                "symfony/lock": "^7.4|^8.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Symfony\\Component\\RateLimiter\\": ""
+                },
+                "exclude-from-classmap": [
+                    "/Tests/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Wouter de Jong",
+                    "email": "wouter@wouterj.nl"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Provides a Token Bucket implementation to rate limit input and output in your application",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "limiter",
+                "rate-limiter"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/rate-limiter/tree/v8.2.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-11-27T13:35:16+00:00",
+            "published-time": "2026-11-28T12:11:26+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -4135,16 +4461,16 @@
         },
         {
             "name": "tracy/tracy",
-            "version": "v2.12.2",
+            "version": "v2.12.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/tracy.git",
-                "reference": "2664bd9456cb745ff1fb0b31efa79fe2f411bef3"
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/tracy/zipball/2664bd9456cb745ff1fb0b31efa79fe2f411bef3",
-                "reference": "2664bd9456cb745ff1fb0b31efa79fe2f411bef3",
+                "url": "https://api.github.com/repos/nette/tracy/zipball/05919f5d793bc7eb938e5a9c1480495bb2385f97",
+                "reference": "05919f5d793bc7eb938e5a9c1480495bb2385f97",
                 "shasum": ""
             },
             "require": {
@@ -4157,9 +4483,9 @@
             },
             "require-dev": {
                 "latte/latte": "^2.5 || ^3.0",
-                "nette/di": "^3.0",
+                "nette/di": "^3.1",
                 "nette/http": "^3.0",
-                "nette/mail": "^3.0 || ^4.0",
+                "nette/mail": "^3.1 || ^4.0",
                 "nette/phpstan-rules": "^1.0",
                 "nette/tester": "^2.6",
                 "nette/utils": "^3.0 || ^4.0",
@@ -4210,10 +4536,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/tracy/issues",
-                "source": "https://github.com/nette/tracy/tree/v2.12.2"
+                "source": "https://github.com/nette/tracy/tree/v2.12.3"
             },
-            "time": "2026-10-21T05:14:18+00:00",
-            "published-time": "2026-10-21T23:23:22+00:00"
+            "time": "2026-12-01T14:14:15+00:00",
+            "published-time": "2026-12-01T14:21:02+00:00"
         },
         {
             "name": "web-token/jwt-library",
@@ -4710,12 +5036,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "88fbba0cd5e72f5056cfd4bda13f7043084f7f16"
+                "reference": "2224b7eeb7e7c6a125eb15c9836ae762362f1302"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/88fbba0cd5e72f5056cfd4bda13f7043084f7f16",
-                "reference": "88fbba0cd5e72f5056cfd4bda13f7043084f7f16",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/2224b7eeb7e7c6a125eb15c9836ae762362f1302",
+                "reference": "2224b7eeb7e7c6a125eb15c9836ae762362f1302",
                 "shasum": ""
             },
             "require": {
@@ -4760,8 +5086,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T22:34:54+00:00",
-            "published-time": "2026-11-30T22:35:01+00:00"
+            "time": "2026-12-02T21:42:04+00:00",
+            "published-time": "2026-12-02T21:42:12+00:00"
         },
         {
             "name": "symfony/thanks",
@@ -4884,6 +5210,7 @@
     "stability-flags": {
         "raneomik/nette-mercure": 20,
         "raneomik/nette-pwa": 20,
+        "raneomik/nette-rate-limiter": 20,
         "raneomik/tracy-dark-mode": 20,
         "rector/rector": 20
     },

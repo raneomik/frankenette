@@ -1,15 +1,10 @@
 services:
 	- App\Core\RouterFactory::createRouter
 	- App\Core\Database\SqliteConfigurator
-	- App\Core\Security\PushSubscribeThrottle
 	- App\Model\Game\Engine\EventStore
 	- App\Model\Game\Engine\GamePlay
 	- App\Model\Game\RockPaperScissors\RockPaperScissorsEngine
 	- App\Model\Game\TicTacToe\TicTacToeEngine
-
-	application.application:
-		setup:
-			- '$onRequest[]' = @App\Core\Security\PushSubscribeThrottle
 
 	database.default.connection:
 		setup:

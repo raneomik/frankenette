@@ -5,7 +5,8 @@ extensions:
     mercure: Raneomik\NetteMercure\Bridge\DI\MercureExtension(%debugMode%)
     pwa: Raneomik\NettePWA\Bridge\DI\PWAExtension
     translation: Contributte\Translation\DI\TranslationExtension
-    # packages of require-dev: config/dev.neon
+    rateLimiter: Raneomik\NetteRateLimiter\Bridge\DI\RateLimiterExtension(%debugMode%)
+   # packages of require-dev: config/dev.neon
 
 
 application:
@@ -87,6 +88,29 @@ pwa:
             publicKey: %vapidPublicKey%
             privateKey: %vapidPrivateKey%
         ttl: 600  # "X joined" is worthless after 10 minutes
+
+rateLimiter:
+    limiters:
+        play:
+            policy: sliding_window
+            limit: 60
+            interval: 1 minute
+
+        new-room:
+            policy: sliding_window
+            limit: 10
+            interval: 1 minute
+
+        dispatch:
+            policy: fixed_window
+            limit: 5
+            interval: 10 seconds
+
+        dispatch-all:
+            policy: fixed_window
+            limit: 30
+            interval: 10 seconds
+            key: global
 
 assets:
     mapping:

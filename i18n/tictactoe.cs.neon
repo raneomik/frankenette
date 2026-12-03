@@ -19,6 +19,7 @@ hasPlayed: "táhl(a)."
 rematchStarted: "spustil(a) odvetu."
 
 unknownMove: Neznámý tah.
+outOfBounds: Tah mimo hru.
 over: "Hra skončila: spusť odvetu."
 taken: Toto pole je už obsazené.
 notYourTurn: Nejsi na tahu.

@@ -87,15 +87,20 @@ test('illegal move: toast, nothing published', function (): void {
     Assert::same([], sent($again, 'played.stream.latte'));
 });
 
-test('out of range cell: 404', function (): void {
+test('illegal move: out of range cell', function (): void {
     $a = player('a', 'Alice');
     $room = newRoom($a);
     $a->request('game', ['room' => $room]);
-    foreach ([9, -1, 'x'] as $cell) {
+    foreach ([9, -1] as $cell) {
         $result = $a->signal('mark', ['room' => $room, 'cell' => $cell]);
-        Assert::type(BadRequestException::class, $result->exception);
-        Assert::same(404, $result->exception->getCode());
+        Assert::contains('Out of bounds move.', html_entity_decode($result->snippets()['snippet--toasts'] ?? '', ENT_QUOTES));
+        Assert::same([], sent($result, 'played.stream.latte'));
     }
+
+    // not an int: rejected by the handler signature before reaching the engine
+    $result = $a->signal('mark', ['room' => $room, 'cell' => 'x']);
+    Assert::type(BadRequestException::class, $result->exception);
+    Assert::same(404, $result->exception->getCode());
 });
 
 test('no raw translation key', function (): void {

@@ -19,6 +19,7 @@ hasPlayed: a joué.
 rematchStarted: a lancé une revanche.
 
 unknownMove: Coup inconnu.
+outOfBounds: Coup en dehors du plateau.
 over: "Cette partie est terminée : lance une revanche."
 taken: Cette case est déjà prise.
 notYourTurn: Ce n'est pas ton tour.

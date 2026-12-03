@@ -22,7 +22,6 @@
     }
 
     root /srv/www
-    encode zstd br gzip
 
     # security headers (HSTS is set on the edge Caddy only, see .docker/deploy/compose.yaml:
     # on https://localhost it would stick to every local project)
@@ -81,5 +80,6 @@
 
     file_server {
         hide *.php
+        precompressed zstd br gzip
     }
 }

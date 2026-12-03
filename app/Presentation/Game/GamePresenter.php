@@ -12,7 +12,6 @@ use App\Model\Game\Room\Value\Player;
 use App\Model\Game\Room\Value\WaitingRoom;
 use App\Model\Service\Messenger;
 use App\Model\Service\Randomiser;
-use App\Model\Service\RateLimiter;
 use App\Presentation\Accessory\Localized;
 use Nette;
 use Nette\Application\Attributes\Requires;
@@ -20,6 +19,7 @@ use Nette\DI\Attributes\Inject;
 use Nette\Security\SimpleIdentity;
 use Raneomik\NettePWA\Push\Notification;
 use Raneomik\NettePWA\Push\PushSender;
+use Raneomik\NetteRateLimiter\RateLimiter;
 use Tracy\Debugger;
 
 /**
@@ -208,7 +208,7 @@ abstract class GamePresenter extends Nette\Application\UI\Presenter
         }
 
         if (! $this->rooms->exists($room, $this->engine()->key())) {
-            $this->rateLimiter->enforce('new-room', 10, 600); // before anything is written
+            $this->rateLimiter->enforce('new-room'); // before anything is written
 
             if (! $this->mayCreate($room)) {
                 $this->flashMessage($this->translate('game.roomGone'), 'warning');

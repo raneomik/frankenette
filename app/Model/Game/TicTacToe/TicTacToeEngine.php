@@ -147,7 +147,11 @@ final readonly class TicTacToeEngine implements GameEngine
             throw new IllegalMove('tictactoe.over');
         }
 
-        if (! \is_int($cell) || ! \array_key_exists($cell, $state->board) || null !== $state->board[$cell]) {
+        if (! \is_int($cell) || ! \array_key_exists($cell, $state->board)) {
+            throw new IllegalMove('tictactoe.outOfBounds');
+        }
+
+        if (null !== $state->board[$cell]) {
             throw new IllegalMove('tictactoe.taken');
         }
 

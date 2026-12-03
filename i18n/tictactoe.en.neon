@@ -19,6 +19,7 @@ hasPlayed: has played.
 rematchStarted: started a rematch.
 
 unknownMove: Unknown move.
+outOfBounds: Out of bounds move.
 over: "This game is over: start a rematch."
 taken: This cell is already taken.
 notYourTurn: "It's not your turn."

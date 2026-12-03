@@ -11,6 +11,7 @@ use App\Model\Game\TicTacToe\TicTacToeState;
 use App\Model\Game\TicTacToe\Value\TicTacToeView;
 use App\Presentation\Game\GamePresenter;
 use Nette\Application\Attributes\Requires;
+use Raneomik\NetteRateLimiter\Attribute\RateLimit;
 
 /**
  * @extends GamePresenter<TicTacToeState, TicTacToeView>
@@ -69,24 +70,19 @@ final class TicTacToePresenter extends GamePresenter
         $this->toEachOther($this->gamePlay->state($this->engine, $room), $stream, $params);
     }
 
+    #[RateLimit(name: 'play')]
     #[Requires(methods: 'POST')]
     public function handleMark(string $room, int $cell): void
     {
-        $this->rateLimiter->enforce('play', 60, 60); // every move is a row
-
-        if (0 > $cell || 8 < $cell) {
-            $this->error('Unknown cell');
-        }
         $this->move($room, new Move('mark', [
             'cell' => $cell,
         ]));
     }
 
+    #[RateLimit(name: 'play')]
     #[Requires(methods: 'POST')]
     public function handleRematch(string $room): void
     {
-        $this->rateLimiter->enforce('play', 60, 60);
-
         $this->move($room, new Move('rematch'));
     }
 

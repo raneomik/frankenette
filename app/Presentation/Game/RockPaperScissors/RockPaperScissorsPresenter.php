@@ -13,6 +13,7 @@ use App\Model\Game\RockPaperScissors\Value\Hand;
 use App\Model\Game\Room\Value\Player;
 use App\Presentation\Game\GamePresenter;
 use Nette\Application\Attributes\Requires;
+use Raneomik\NetteRateLimiter\Attribute\RateLimit;
 
 /**
  * @extends GamePresenter<RockPaperScissorsState, DuelState>
@@ -53,11 +54,10 @@ final class RockPaperScissorsPresenter extends GamePresenter
         $this->template->duelState ??= $this->view($this->room, (string) $this->me->id); // already set by handlePlay in solo mode
     }
 
+    #[RateLimit(name: 'play')]
     #[Requires(methods: 'POST')]
     public function handlePlay(string $hand, string $room): void
     {
-        $this->rateLimiter->enforce('play', 60, 60); // every move is a row: two sessions alternating could fill the database
-
         $this->room = $room;
         $move = Hand::tryFrom($hand) ?? $this->error('Unknown hand');
         $myId = (string) $this->me->id;

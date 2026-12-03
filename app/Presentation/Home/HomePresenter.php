@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Presentation\Home;
 
-use App\Model\Exception\TooManyRequestsException;
-use App\Model\Service\RateLimiter;
 use App\Presentation\Accessory\Localized;
 use Nette;
 use Raneomik\NetteMercure\BroadcasterInterface;
 use Raneomik\NetteMercure\Core\Publish\Latte\TurboStreamAction;
 use Raneomik\NetteMercure\Core\Subscribe\AuthorizationInterface;
+use Raneomik\NetteRateLimiter\Attribute\RateLimit;
+use Raneomik\NetteRateLimiter\Exception\TooManyRequestsException;
 
 final class HomePresenter extends Nette\Application\UI\Presenter
 {
@@ -19,7 +19,6 @@ final class HomePresenter extends Nette\Application\UI\Presenter
 	public function __construct(
 	    private readonly BroadcasterInterface $broadcaster,
 	    private readonly AuthorizationInterface $authorization,
-	    private readonly RateLimiter $rateLimiter,
 	) {
     }
 
@@ -49,28 +48,10 @@ final class HomePresenter extends Nette\Application\UI\Presenter
         }
     }
 
+    #[RateLimit(name: 'dispatch', onExceeded: 'rateLimitExceeded')]
+    #[RateLimit(name: 'dispatch-all', onExceeded: 'rateLimitExceeded')]
 	public function handleDispatch(string $type = 'plain'): void
 	{
-        // every visitor gets the toast: a few per client, and a global cap against many clients at once
-        try {
-            $this->rateLimiter->enforce('dispatch', 5, 10);
-            $this->rateLimiter->enforce('dispatch-all', 30, 10, key: 'all');
-        } catch (TooManyRequestsException $exception) {
-            $this->flashMessage(
-                $this->translate('app.error.429.text', [
-                    'count' => $exception->retryAfter,
-                ]),
-                'error',
-            );
-            $this->redrawControl('toasts');
-
-            if (! $this->isAjax()) {
-                $this->redirect('this');
-            }
-
-            return;
-        }
-
         if ('turbo' === $type) {
             $this->broadcaster->broadcast(
                 topics: ['turbo-test-topic'],
@@ -90,5 +71,22 @@ final class HomePresenter extends Nette\Application\UI\Presenter
             data: 'home.hello',
             template: 'test.latte',
         );
+    }
+
+    public function rateLimitExceeded(TooManyRequestsException $exception): void
+    {
+        $this->flashMessage(
+            $this->translate('app.error.429.text', [
+                'count' => $exception->getRetryAfter(),
+            ]),
+            'error',
+        );
+
+        if ($this->isAjax()) {
+            $this->redrawControl('toasts');
+            $this->sendTemplate();   // only the invalidated snippets
+        }
+
+        $this->redirect('this');
     }
 }
