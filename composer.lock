@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e3a0233e562b8299bd9787c2cf5155ac",
+    "content-hash": "8ed26ac02e41215b1884877215b5bc8d",
     "packages": [
         {
             "name": "brick/math",
@@ -2531,10 +2531,16 @@
         {
             "name": "raneomik/nette-frankenphp-runtime",
             "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "./libs/nette-frankenphp-runtime",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/nette-frankenphp-runtime.git",
                 "reference": "49391346ea2218690a15208d77d91a230665cfc6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/nette-frankenphp-runtime/zipball/49391346ea2218690a15208d77d91a230665cfc6",
+                "reference": "49391346ea2218690a15208d77d91a230665cfc6",
+                "shasum": ""
             },
             "require": {
                 "nette/application": "^3.2",
@@ -2546,6 +2552,7 @@
                 "nette/tester": "^2.5",
                 "phpstan/phpstan": "^2.0"
             },
+            "default-branch": true,
             "type": "library",
             "autoload": {
                 "psr-4": {
@@ -2575,17 +2582,25 @@
                 "runtime",
                 "worker"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/raneomik/nette-frankenphp-runtime/tree/main",
+                "issues": "https://github.com/raneomik/nette-frankenphp-runtime/issues"
+            },
+            "time": "2026-12-04T23:12:34+00:00"
         },
         {
             "name": "raneomik/nette-mercure",
             "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "./libs/nette-mercure",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/nette-mercure.git",
                 "reference": "555b5e5af5d601546ff87be6ebc020ff6e51cc1b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/nette-mercure/zipball/555b5e5af5d601546ff87be6ebc020ff6e51cc1b",
+                "reference": "555b5e5af5d601546ff87be6ebc020ff6e51cc1b",
+                "shasum": ""
             },
             "require": {
                 "lcobucci/jwt": "^5.6",
@@ -2601,18 +2616,17 @@
                 "ext-dom": "*",
                 "ext-mbstring": "*",
                 "infection/infection": "^0.35.8",
-                "latte/latte": "^v3.1.11",
+                "latte/latte": "^3.1",
                 "nette/application": "^3.3",
                 "nette/bootstrap": "^3.3",
                 "nette/security": "^3.2",
-                "nette/tester": "@dev",
+                "nette/tester": "^2.6",
                 "phpro/grumphp": "^2.23",
                 "phpstan/extension-installer": "^1.4",
                 "phpstan/phpdoc-parser": "^2.3",
                 "phpstan/phpstan-nette": "^2.0",
-                "raneomik/infection-tester-adapter": "@dev",
+                "raneomik/infection-tester-adapter": "^0.3.3",
                 "rector/rector": "^2.7",
-                "shipmonk/turbocov-phpunit": "^0.1.0",
                 "symplify/easy-coding-standard": "^13.3",
                 "tomasvotruba/type-coverage": "^2.2.0|^2.3",
                 "tracy/tracy": "^2.12"
@@ -2623,6 +2637,7 @@
                 "nette/application": "To use the subscriber, authorization and discovery services",
                 "tracy/tracy": "To debug publications and live events in the Tracy panel"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "nette": {
@@ -2661,20 +2676,10 @@
                     "@infection"
                 ],
                 "rector": [
-                    "vendor/bin/rector --dry-run"
-                ],
-                "rector-fix": [
                     "vendor/bin/rector"
                 ],
                 "ecs": [
-                    "vendor/bin/ecs check"
-                ],
-                "ecs-fix": [
                     "vendor/bin/ecs check --fix"
-                ],
-                "fix": [
-                    "@rector-fix",
-                    "@ecs-fix"
                 ],
                 "phpstan": [
                     "vendor/bin/phpstan analyse"
@@ -2709,17 +2714,25 @@
                 "sse",
                 "updates"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/raneomik/nette-mercure/tree/main",
+                "issues": "https://github.com/raneomik/nette-mercure/issues"
+            },
+            "time": "2026-11-30T21:15:49+00:00"
         },
         {
             "name": "raneomik/nette-pwa",
             "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "./libs/nette-pwa",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/nette-pwa.git",
                 "reference": "94a04feb17dddd918b5f6bd046843b7a661789f8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/nette-pwa/zipball/94a04feb17dddd918b5f6bd046843b7a661789f8",
+                "reference": "94a04feb17dddd918b5f6bd046843b7a661789f8",
+                "shasum": ""
             },
             "require": {
                 "nette/application": "^3.2",
@@ -2759,6 +2772,7 @@
                 "symfony/http-client": "Default PSR-18 client for Web Push (with nyholm/psr7)",
                 "tracy/tracy": "PWA debug panel: manifest checks, service worker, pushes sent"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "nette": {
@@ -2791,20 +2805,10 @@
                     "@infection"
                 ],
                 "rector": [
-                    "vendor/bin/rector --dry-run"
-                ],
-                "rector-fix": [
                     "vendor/bin/rector"
                 ],
                 "ecs": [
-                    "vendor/bin/ecs check"
-                ],
-                "ecs-fix": [
                     "vendor/bin/ecs check --fix"
-                ],
-                "fix": [
-                    "@rector-fix",
-                    "@ecs-fix"
                 ],
                 "phpstan": [
                     "vendor/bin/phpstan analyse"
@@ -2835,17 +2839,25 @@
                 "service-worker",
                 "web-push"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/raneomik/nette-pwa/tree/main",
+                "issues": "https://github.com/raneomik/nette-pwa/issues"
+            },
+            "time": "2026-11-30T21:04:38+00:00"
         },
         {
             "name": "raneomik/nette-rate-limiter",
             "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/nette-rate-limiter.git",
+                "reference": "534434ae342d32f578f9fef8cfd3f13823598a2c"
+            },
             "dist": {
-                "type": "path",
-                "url": "./libs/nette-rate-limiter",
-                "reference": "566f9854d30fb97c31aacaa06054b1aca98309dd"
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/nette-rate-limiter/zipball/534434ae342d32f578f9fef8cfd3f13823598a2c",
+                "reference": "534434ae342d32f578f9fef8cfd3f13823598a2c",
+                "shasum": ""
             },
             "require": {
                 "nette/application": "^3.2",
@@ -2879,6 +2891,7 @@
                 "nette/security": "To count per logged-in user (key: user)",
                 "tracy/tracy": "To see the limiters hit by a request in the Tracy panel"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "nette": {
@@ -2916,20 +2929,10 @@
                     "@infection"
                 ],
                 "rector": [
-                    "vendor/bin/rector --dry-run"
-                ],
-                "rector-fix": [
                     "vendor/bin/rector"
                 ],
                 "ecs": [
-                    "vendor/bin/ecs check"
-                ],
-                "ecs-fix": [
                     "vendor/bin/ecs check --fix"
-                ],
-                "fix": [
-                    "@rector-fix",
-                    "@ecs-fix"
                 ],
                 "phpstan": [
                     "vendor/bin/phpstan analyse"
@@ -2962,9 +2965,11 @@
                 "rate-limiter",
                 "throttle"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/raneomik/nette-rate-limiter/tree/v0.1.0",
+                "issues": "https://github.com/raneomik/nette-rate-limiter/issues"
+            },
+            "time": "2026-12-02T23:01:55+00:00"
         },
         {
             "name": "spomky-labs/base64url",
@@ -4992,10 +4997,16 @@
         {
             "name": "nette/tester",
             "version": "dev-master",
-            "dist": {
-                "type": "path",
-                "url": "./libs/nette-tester",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/nette/tester.git",
                 "reference": "a1d7d757fdc1c42ba3f9f3795ecac957a2c45a22"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/nette/tester/zipball/a1d7d757fdc1c42ba3f9f3795ecac957a2c45a22",
+                "reference": "a1d7d757fdc1c42ba3f9f3795ecac957a2c45a22",
+                "shasum": ""
             },
             "require": {
                 "php": "8.1 - 8.6"
@@ -5006,6 +5017,7 @@
                 "phpstan/extension-installer": "^1.4@stable",
                 "phpstan/phpstan": "^2.3@stable"
             },
+            "default-branch": true,
             "bin": [
                 "src/tester"
             ],
@@ -5016,21 +5028,14 @@
                 }
             },
             "autoload": {
-                "classmap": [
-                    "src/"
-                ],
                 "psr-4": {
                     "Tester\\": "src"
-                }
-            },
-            "scripts": {
-                "phpstan": [
-                    "phpstan analyse"
-                ],
-                "tester": [
-                    "tester tests -s"
+                },
+                "classmap": [
+                    "src/"
                 ]
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause",
                 "GPL-2.0-only",
@@ -5058,9 +5063,12 @@
                 "testing",
                 "unit testing"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/nette/tester/issues",
+                "source": "https://github.com/nette/tester/tree/master"
+            },
+            "time": "2026-11-06T01:53:12+00:00",
+            "published-time": "2026-11-06T01:53:47+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -5196,10 +5204,16 @@
         {
             "name": "raneomik/tracy-dark-mode",
             "version": "dev-main",
-            "dist": {
-                "type": "path",
-                "url": "./libs/tracy-dark-mode",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/raneomik/tracy-dark-mode.git",
                 "reference": "9d27ffd5cebdcd460263703a25c159581cdff0cb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/raneomik/tracy-dark-mode/zipball/9d27ffd5cebdcd460263703a25c159581cdff0cb",
+                "reference": "9d27ffd5cebdcd460263703a25c159581cdff0cb",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.3",
@@ -5215,6 +5229,7 @@
             "suggest": {
                 "nette/di": "To enable it with one line of NEON, through DarkTracyExtension"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "nette": {
@@ -5253,9 +5268,11 @@
                 "nette-extension",
                 "tracy"
             ],
-            "transport-options": {
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/raneomik/tracy-dark-mode/tree/main",
+                "issues": "https://github.com/raneomik/tracy-dark-mode/issues"
+            },
+            "time": "2026-12-01T01:14:34+00:00"
         },
         {
             "name": "rector/rector",

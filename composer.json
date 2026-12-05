@@ -64,8 +64,24 @@
   },
   "repositories": [
     {
-      "type": "path",
-      "url": "./libs/*"
+      "type": "vcs",
+      "url": "https://github.com/raneomik/nette-frankenphp-runtime"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/raneomik/nette-mercure"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/raneomik/nette-pwa"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/raneomik/nette-rate-limiter"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/raneomik/tracy-dark-mode"
     }
   ]
 }
