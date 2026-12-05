@@ -1,12 +1,10 @@
 # Nette × FrankenPHP × Mercure
 
-*Made possible by [contributte/demo-frankenphp](https://github.com/contributte/demo-frankenphp) - huge thanks to [@f3l1x](https://github.com/f3l1x).*
-
 A [Nette](https://nette.org) application running in [FrankenPHP](https://frankenphp.dev) **worker mode**,
 with real-time updates pushed through the [Mercure](https://mercure.rocks) hub built into FrankenPHP
 (via [raneomik/nette-mercure](https://github.com/raneomik/nette-mercure)).
 
-The demo app is a multiplayer **Rock · Paper · Scissors · Lizard · Spock**: a live lobby of waiting rooms
+The demo app is a multiplayer g **Rock · Paper · Scissors · Lizard · Spock** & : a live lobby of waiting rooms
 and two-player duels, updated as [Turbo Streams](https://turbo.hotwired.dev/handbook/streams) rendered from Latte templates.
 
 ## What's inside

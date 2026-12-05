@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-new App\Core\Runner\RunnerFactory()
-	->create($_SERVER['APP_RUNNER'] ?? 'nette')
+new Raneomik\NetteFrankenphp\RunnerFactory()
+	->create($_SERVER['APP_RUNNER'] ?? 'nette', static fn (): App\Bootstrap => new App\Bootstrap())
 	->run()
 ;

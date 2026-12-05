@@ -21,7 +21,7 @@ load_frankenphp_dc_name() {
         return
     fi
 
-	CONTAINER_NAME=$(docker ps --format "{{.Names}}" | grep frankenphp | head -n 1)
+	CONTAINER_NAME=$(docker ps --format "{{.Names}}" | grep franken | grep nette | head -n 1)
 
 	if [ -z "$CONTAINER_NAME" ]; then
 		log "⚠️️   FrankenPHP container not running. Please, start it first." ${YELLOW}

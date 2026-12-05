@@ -7,7 +7,7 @@
 node_modules
 vendor
 var
-bin/hey
+bin
 
 # rebuilt inside the image (assets stage)
 assets/.build

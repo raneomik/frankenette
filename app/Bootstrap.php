@@ -6,12 +6,14 @@ namespace App;
 
 use App\Core\Runner\RunnerType;
 use App\Core\Tracy\StderrLogger;
+use Nette\Application\Application;
 use Nette\Bootstrap\Configurator;
 use Nette\DI\Container;
 use Nette\Utils\FileSystem;
+use Raneomik\NetteFrankenphp\ApplicationBootstrap;
 use Tracy;
 
-final readonly class Bootstrap
+final readonly class Bootstrap implements ApplicationBootstrap
 {
     private string $rootDir;
 
@@ -38,7 +40,15 @@ final readonly class Bootstrap
 
     public function createContainer(): Container
     {
-        return $this->configurator->createContainer();
+        $container = $this->configurator->createContainer();
+
+        // classic request cycle only (worker mode is served by Caddy, which encodes responses itself)
+        if (! $this->isDebug() && RunnerType::Frankenphp !== RunnerType::tryFrom((string) ($_SERVER['APP_RUNNER'] ?? 'nette'))) {
+            // for benchmarking tool - removes tracy bar in debug mode
+            $this->applyContentLengthHeader($container->getByType(Application::class));
+        }
+
+        return $container;
     }
 
     public function initializeEnvironment(): void
@@ -94,6 +104,18 @@ final readonly class Bootstrap
                 'umamiScriptUrl' => (string) getenv('UMAMI_SCRIPT_URL'),
                 'umamiWebsiteId' => (string) getenv('UMAMI_WEBSITE_ID'),
             ]);
+    }
+
+    private function applyContentLengthHeader(Application $application): void
+    {
+        $application->onStartup[] = function (): void {
+            ob_start('ob_gzhandler');
+        };
+
+        $application->onShutdown[] = function (Application $application, ?\Throwable $e = null): void {
+            header('Content-Length: ' . ob_get_length()); // the length of the gzip'd content
+            Tracy\Debugger::removeOutputBuffers($e instanceof \Throwable);
+        };
     }
 
     /**
