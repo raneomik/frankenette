@@ -9,16 +9,15 @@ use Nette\Bootstrap\Configurator;
 use Nette\Database\Connection;
 use Nette\DI\Container;
 use Nette\Http\IRequest;
-use Raneomik\NetteMercure\BroadcasterInterface;
 
 final class TestContainer
 {
     private static ?string $database = null;
 
     /**
-     * the app container (class compiled once) with the given HTTP request and broadcaster, replaced before anything uses them
+     * the app container (class compiled once) with the given HTTP request, replaced before anything uses them
      */
-    public static function create(string $dbFile, IRequest $httpRequest, BroadcasterInterface $broadcaster): Container
+    public static function create(string $dbFile, IRequest $httpRequest): Container
     {
         $configurator = new Configurator();
         new Bootstrap($configurator)->prepare();
@@ -32,16 +31,12 @@ final class TestContainer
             ])
             ->addDynamicParameters([
                 'testDsn' => "sqlite:{$dbFile}",
+                'mercureJwtSecret' => str_repeat('test', 8), // the home page signs a subscriber cookie
             ]);
 
         $container = $configurator->createContainer(initialize: false);
-        foreach ([
-            'http.request' => $httpRequest,
-            'mercure.broadcasters' => $broadcaster,
-        ] as $name => $service) {
-            $container->removeService($name);
-            $container->addService($name, $service);
-        }
+        $container->removeService('http.request');
+        $container->addService('http.request', $httpRequest);
         $container->initialize();
 
         return $container;

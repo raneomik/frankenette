@@ -53,9 +53,9 @@ jobs:
             type=sha
           # shown on the GHCR package page (defaults to the repository description)
           labels: |
-            org.opencontainers.image.description=Nette on FrankenPHP (worker mode) with Mercure, built from the nette-mercure-intergration branch
+            org.opencontainers.image.description=Nette on FrankenPHP (worker mode) with Mercure
           annotations: |
-            org.opencontainers.image.description=Nette on FrankenPHP (worker mode) with Mercure, built from the nette-mercure-intergration branch
+            org.opencontainers.image.description=Nette on FrankenPHP (worker mode) with Mercure
 
       - uses: docker/setup-buildx-action@v4
 

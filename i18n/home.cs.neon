@@ -5,8 +5,7 @@ logo: "Logo %name%"
 poweredBy: Využívá rozšíření
 devMode: v režimu dev/debug
 madePossible: 'Vzniklo díky projektu %repo% – děkujeme, %author%!'
-play: "👊 Hrát Kámen, nůžky, papír 🖖"
-playTicTacToe: "%cross% Hrát piškvorky %round%"
+play: "🎮 Minihry pro více hráčů"
 demos: Živé ukázky
 games: Hry
 liveWarning: toasty se objeví u každého kdo právě navštěvuje tuto stránku

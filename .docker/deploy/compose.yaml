@@ -2,7 +2,7 @@
 # No container_name nor ports: docker rollout must be able to run 2 instances
 services:
   app:
-    image: ghcr.io/raneomik/nette-frankenphp:${TAG:-latest}
+    image: ghcr.io/raneomik/frankenette:${TAG:-latest}
     restart: unless-stopped
     env_file: app.env # app secrets (Mercure JWT keys...), separate from .env
     environment:

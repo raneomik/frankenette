@@ -172,7 +172,7 @@ git tag v0.1.0 && git push origin v0.1.0
 3. Check, on the VPS (`cd <dir>`) then in a browser:
    - `docker compose ps`: `app` is `healthy`;
    - `https://<domain>/health` answers `ok`;
-   - a game with two browsers (one of them in private browsing);
+   - the home page toasts with two browsers (one of them in private browsing);
    - `docker compose logs app`: no errors; with Litestream, `docker compose logs litestream`.
 
 Without a correct `TRUSTED_PROXIES`, the home page answers 500 (the `__Secure-` Mercure cookie

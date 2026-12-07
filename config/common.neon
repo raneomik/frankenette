@@ -77,7 +77,7 @@ pwa:
     manifest:
         name: frankenette
         shortName: frankenette
-        description: 'Nette + FrankenPHP + Mercure: rock paper scissors'
+        description: 'Nette + FrankenPHP + Mercure: real-time demos'
         backgroundColor: '#11161c'
         themeColor: '#11161c'
         icons:  # make pwa-icon
@@ -91,16 +91,6 @@ pwa:
 
 rateLimiter:
     limiters:
-        play:
-            policy: sliding_window
-            limit: 60
-            interval: 1 minute
-
-        new-room:
-            policy: sliding_window
-            limit: 10
-            interval: 1 minute
-
         dispatch:
             policy: fixed_window
             limit: 5

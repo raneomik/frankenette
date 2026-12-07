@@ -4,8 +4,8 @@ A [Nette](https://nette.org) application running in [FrankenPHP](https://franken
 with real-time updates pushed through the [Mercure](https://mercure.rocks) hub built into FrankenPHP
 (via [raneomik/nette-mercure](https://github.com/raneomik/nette-mercure)).
 
-The demo app is a multiplayer g **Rock · Paper · Scissors · Lizard · Spock** & : a live lobby of waiting rooms
-and two-player duels, updated as [Turbo Streams](https://turbo.hotwired.dev/handbook/streams) rendered from Latte templates.
+The home page holds live demos: toasts broadcast to every visitor, as plain Mercure messages or as
+[Turbo Streams](https://turbo.hotwired.dev/handbook/streams) rendered from Latte templates, rate limited.
 
 ## What's inside
 
@@ -24,14 +24,13 @@ and two-player duels, updated as [Turbo Streams](https://turbo.hotwired.dev/hand
 Requires Docker with Compose (PHP 8.4+, Composer and Node only for the built-in server mode).
 
 ```bash
-git clone https://github.com/raneomik/nette-frankenphp
-cd nette-frankenphp
+git clone https://github.com/raneomik/frankenette
+cd frankenette
 make build   # FrankenPHP in the background (dev: hot reload, Xdebug, debug mode)
 make certs   # once, from WSL: trust the local Caddy CA in Windows (bin/certs -h for other targets)
 ```
 
-Then open <https://localhost:8000> (ports by default). The game is at `/rock-paper-scissors`:
-open it in two browsers to play against yourself.
+Then open <https://localhost:8000> (ports by default), in two browsers to watch the live updates.
 
 | Target | |
 |---|---|
@@ -45,24 +44,10 @@ open it in two browsers to play against yourself.
 
 `make` lists every target; append `PROD=1` to disable debug mode, `PORT=448` to set the port to run on, `V=-v` to print the executed commands.
 
-## Adding a game
+## Games
 
-Rooms (presence, lobby, invitation, cleanup) are shared by every game: `App\Model\Game\Room\RoomFacade`
-and the abstract `App\Presentation\Game\GamePresenter`. A new game brings three things:
-
-1. **An engine** implementing `App\Model\Game\Engine\GameEngine`: `decide()` turns a `Move` into events
-   (or throws `IllegalMove` with a translation key), `apply()` folds an event into the state (pure),
-   `view()` projects the state for one player. `GamePlay` replays the room's `game_events` and appends the new ones
-   in an immediate transaction. Register it in `config/services.neon`.
-2. **A presenter** in `app/Presentation/Game/<Name>/` extending `GamePresenter`: `engine()`, its signals
-   (e.g. `handlePlay`) and, if needed, `streamParams()`; a `<Name>Template` class next to it is picked up by convention.
-3. **Templates** next to the presenter: `@layout.latte`, `default.latte`, `game.latte` and `template/*.stream.latte`
-   (`joined`, `left`, `played`, `waitingRooms`), plus a route in `App\Core\RouterFactory`.
-
-`tests/Support/CounterEngine.php` is the smallest engine; `RockPaperScissorsEngine` a simultaneous one,
-`TicTacToeEngine` a turn-based one (stable seats, matches via `matchNumber`, a computer opponent decided in `decide()`).
-A presenter can override `arrived()` to react to a player entering the room. Translations: `game.*` for the shared
-room strings, one domain per game (`rps.*`, `tictactoe.*`).
+The multiplayer games (Rock · Paper · Scissors · Lizard · Spock, Tic-Tac-Toe) and their engine moved to
+[raneomik/frankenette-games](https://github.com/raneomik/frankenette-games), built on this stack.
 
 ## License
 

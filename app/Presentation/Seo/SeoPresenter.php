@@ -15,9 +15,9 @@ use Nette\Application\Responses\TextResponse;
 final class SeoPresenter extends Nette\Application\UI\Presenter
 {
     /**
-     * the indexable pages; game rooms are noindex (random, short-lived addresses)
+     * the indexable pages
      */
-    private const array Pages = [':Home:default', ':Game:RockPaperScissors:default', ':Game:TicTacToe:default'];
+    private const array Pages = [':Home:default'];
 
     public function __construct(
         private readonly Translator $translator,

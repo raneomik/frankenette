@@ -29,7 +29,7 @@ final class TestClient
     public function __construct(
         public readonly string $userId,
         public readonly string $username,
-        private readonly string $presenter = 'Game:RockPaperScissors',
+        private readonly string $presenter = 'Home',
     ) {
     }
 
@@ -40,7 +40,7 @@ final class TestClient
     public function request(string $action, array $params = [], string $method = 'GET', array $post = [], bool $ajax = false): TestResult
     {
         $httpRequest = new Request(
-            new UrlScript('http://localhost/'),
+            new UrlScript('https://localhost/'),
             post: $post,
             cookies: $this->cookies,
             headers: [
@@ -52,8 +52,7 @@ final class TestClient
             remoteAddress: '127.0.0.1',
         );
         session_id(''); // one PHP process for every player: forget the previous player's session id, the cookie decides
-        $spy = new SpyBroadcaster();
-        $container = TestContainer::create(TestContainer::database(), $httpRequest, $spy);
+        $container = TestContainer::create(TestContainer::database(), $httpRequest);
 
         $user = $container->getByType(User::class);
         if (! $user->isLoggedIn()) {
@@ -90,16 +89,7 @@ final class TestClient
         $this->cookies[$session->getName()] = (string) $session->getId();
         $session->close();
 
-        return new TestResult($response, $exception, $spy->sent, $html);
+        return new TestResult($response, $exception, $html);
     }
 
-    /**
-     * @param array<string, mixed> $params
-     */
-    public function signal(string $signal, array $params, bool $ajax = true): TestResult
-    {
-        return $this->request('game', $params + [
-            'do' => $signal,
-        ], 'POST', ajax: $ajax);
-    }
 }

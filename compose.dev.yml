@@ -28,9 +28,3 @@ services:
             - host.docker.internal:host-gateway
         volumes:
             - ./:/srv
-            - ../nette-tester:/nette-tester
-            - ../nette-pwa:/nette-pwa
-            - ../nette-mercure:/nette-mercure
-            - ../nette-rate-limiter:/nette-rate-limiter
-            - ../nette-tracy-dark-mode:/nette-tracy-dark-mode
-            - ../nette-frankenphp-runtime:/nette-frankenphp-runtime
