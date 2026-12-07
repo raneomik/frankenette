@@ -14,5 +14,5 @@ require __DIR__ . '/../bootstrap.php';
 $html = new TestClient('home-visitor', 'Visitor')->request('default')->html();
 
 Assert::contains('do=dispatch', $html);
-Assert::contains('github.com/raneomik/frankenette-games', $html);
+Assert::contains('//minigames.raneomik.fr', $html);
 Assert::notContains('home.', $html);
