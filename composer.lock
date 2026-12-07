@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cc4bb5c7dcea5fd0aaf31454d4a1fb4d",
+    "content-hash": "a8d0ae8036902ec1d3d8987093c339ee",
     "packages": [
         {
             "name": "brick/math",
@@ -154,70 +154,6 @@
             ],
             "time": "2026-10-28T14:11:50+00:00",
             "published-time": "2026-10-28T14:11:55+00:00"
-        },
-        {
-            "name": "fakerphp/faker",
-            "version": "1.24.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/FakerPHP/Faker.git",
-                "reference": "33d986d1bdc849f28543167fb568cb817a562891"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/FakerPHP/Faker/zipball/33d986d1bdc849f28543167fb568cb817a562891",
-                "reference": "33d986d1bdc849f28543167fb568cb817a562891",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4 || ^8.0",
-                "psr/container": "^1.0 || ^2.0",
-                "symfony/deprecation-contracts": "^2.2 || ^3.0"
-            },
-            "conflict": {
-                "fzaninotto/faker": "*"
-            },
-            "require-dev": {
-                "bamarni/composer-bin-plugin": "^1.4.1",
-                "doctrine/persistence": "^1.3 || ^2.0",
-                "ext-intl": "*",
-                "phpunit/phpunit": "^9.5.26",
-                "symfony/phpunit-bridge": "^5.4.16"
-            },
-            "suggest": {
-                "doctrine/orm": "Required to use Faker\\ORM\\Doctrine",
-                "ext-curl": "Required by Faker\\Provider\\Image to download images.",
-                "ext-dom": "Required by Faker\\Provider\\HtmlLorem for generating random HTML.",
-                "ext-iconv": "Required by Faker\\Provider\\ru_RU\\Text::realText() for generating real Russian text.",
-                "ext-mbstring": "Required for multibyte Unicode string functionality."
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Faker\\": "src/Faker/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "François Zaninotto"
-                }
-            ],
-            "description": "Faker is a PHP library that generates fake data for you.",
-            "keywords": [
-                "data",
-                "faker",
-                "fixtures"
-            ],
-            "support": {
-                "issues": "https://github.com/FakerPHP/Faker/issues",
-                "source": "https://github.com/FakerPHP/Faker/tree/1.24"
-            },
-            "time": "2025-12-30T14:39:14+00:00",
-            "published-time": "2025-12-30T14:39:19+00:00"
         },
         {
             "name": "latte/latte",
@@ -461,73 +397,6 @@
             },
             "time": "2026-12-05T16:09:05+00:00",
             "published-time": "2026-12-05T16:12:17+00:00"
-        },
-        {
-            "name": "navisborealis/wonderwords-php",
-            "version": "v1.4.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/navisborealis/wonderwords-php.git",
-                "reference": "a0f024fda920ff77d053d4deafd04d5757451a3a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/navisborealis/wonderwords-php/zipball/a0f024fda920ff77d053d4deafd04d5757451a3a",
-                "reference": "a0f024fda920ff77d053d4deafd04d5757451a3a",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "fakerphp/faker": "2.0.x-dev",
-                "friendsofphp/php-cs-fixer": "^3.1",
-                "php-coveralls/php-coveralls": "dev-master",
-                "phpstan/phpstan": "^1.4",
-                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "NavisBorealis\\WonderwordsPhp\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Piotr Grabski-Gradziński",
-                    "email": "piotr.gradzinski@navisborealis.io"
-                }
-            ],
-            "description": "Generate random words, phrases, and grammatically correct sentences in PHP. Perfect for seeding databases with realistic test data.",
-            "homepage": "https://github.com/navisborealis/wonderwords-php",
-            "keywords": [
-                "adjective",
-                "adverbs",
-                "animals",
-                "colors",
-                "fake-data",
-                "generator",
-                "names",
-                "noun",
-                "phrase",
-                "profanity",
-                "profanity-filter",
-                "seeder",
-                "sentence",
-                "tech-terms",
-                "testing",
-                "word"
-            ],
-            "support": {
-                "issues": "https://github.com/navisborealis/wonderwords-php/issues",
-                "source": "https://github.com/navisborealis/wonderwords-php/tree/v1.4.0"
-            },
-            "time": "2026-08-08T09:38:34+00:00",
-            "published-time": "2026-08-08T09:38:55+00:00"
         },
         {
             "name": "nette/application",
@@ -2563,29 +2432,7 @@
                     "Raneomik\\NetteFrankenphp\\": "src/"
                 }
             },
-            "scripts": {
-                "phpstan": [
-                    "vendor/bin/phpstan analyse"
-                ],
-                "ecs": [
-                    "vendor/bin/ecs -c .ecs.php --fix"
-                ],
-                "rector": [
-                    "vendor/bin/rector -c .rector.php"
-                ],
-                "test": [
-                    "vendor/bin/tester tests -s"
-                ],
-                "test-coverage": [
-                    "vendor/bin/tester tests -s"
-                ],
-                "ci": [
-                    "@rector",
-                    "@ecs",
-                    "@phpstan",
-                    "@test"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2598,10 +2445,11 @@
                 "worker"
             ],
             "support": {
-                "source": "https://github.com/raneomik/nette-frankenphp-runtime/tree/main",
-                "issues": "https://github.com/raneomik/nette-frankenphp-runtime/issues"
+                "issues": "https://github.com/raneomik/nette-frankenphp-runtime/issues",
+                "source": "https://github.com/raneomik/nette-frankenphp-runtime/tree/main"
             },
-            "time": "2026-12-06T19:54:33+00:00"
+            "time": "2026-12-06T19:54:33+00:00",
+            "published-time": "2026-12-07T20:20:45+00:00"
         },
         {
             "name": "raneomik/nette-mercure",
@@ -2658,10 +2506,10 @@
                 "nette": {
                     "di-extensions": {
                         "mercure": {
-                            "class": "Raneomik\\NetteMercure\\Bridge\\DI\\MercureExtension",
                             "args": [
                                 "%debugMode%"
-                            ]
+                            ],
+                            "class": "Raneomik\\NetteMercure\\Bridge\\DI\\MercureExtension"
                         }
                     }
                 }
@@ -2671,57 +2519,14 @@
                     "Raneomik\\NetteMercure\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\Unit\\Raneomik\\NetteMercure\\": "tests/Unit",
-                    "Tests\\Integration\\Raneomik\\NetteMercure\\": "tests/Integration",
-                    "Tests\\Functional\\Raneomik\\NetteMercure\\": "tests/Functional",
-                    "Tests\\Fixtures\\Dummies\\": "tests/fixtures/Dummies"
-                }
-            },
-            "scripts": {
-                "ci": [
-                    "@rector",
-                    "@ecs",
-                    "@phpstan",
-                    "@test"
-                ],
-                "complete": [
-                    "@ci",
-                    "@infection"
-                ],
-                "rector": [
-                    "vendor/bin/rector"
-                ],
-                "ecs": [
-                    "vendor/bin/ecs check --fix"
-                ],
-                "phpstan": [
-                    "vendor/bin/phpstan analyse"
-                ],
-                "test": [
-                    "vendor/bin/tester tests -s"
-                ],
-                "test-coverage": [
-                    "vendor/bin/tester -s --coverage tests/reports/coverage.xml --coverage-src src -o junit:tests/reports/junit.xml tests"
-                ],
-                "test-htmlcoverage": [
-                    "vendor/bin/tester -s --coverage tests/reports/coverage.html --coverage-src src tests"
-                ],
-                "infection": [
-                    "vendor/bin/infection --threads=max --with-uncovered --show-mutations=0"
-                ],
-                "test-cleanup": [
-                    "rm -rf $(find tests -type d -name output) var tests/reports/* $(find tests -type d -name var)"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "🚀 Nette Mercure Extension: nette wrapper around https://github.com/symfony/mercure",
             "homepage": "https://github.com/raneomik/nette-mercure",
             "keywords": [
-                "broadcasting",
+                "Broadcasting",
                 "mercure",
                 "nette-extension",
                 "push",
@@ -2730,10 +2535,11 @@
                 "updates"
             ],
             "support": {
-                "source": "https://github.com/raneomik/nette-mercure/tree/main",
-                "issues": "https://github.com/raneomik/nette-mercure/issues"
+                "issues": "https://github.com/raneomik/nette-mercure/issues",
+                "source": "https://github.com/raneomik/nette-mercure/tree/main"
             },
-            "time": "2026-11-30T21:15:49+00:00"
+            "time": "2026-11-30T21:15:49+00:00",
+            "published-time": "2026-11-30T21:16:01+00:00"
         },
         {
             "name": "raneomik/nette-pwa",
@@ -2803,54 +2609,7 @@
                     "Raneomik\\NettePWA\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\Raneomik\\NettePWA\\": "tests/"
-                }
-            },
-            "scripts": {
-                "ci": [
-                    "@rector",
-                    "@ecs",
-                    "@phpstan",
-                    "@test"
-                ],
-                "complete": [
-                    "@ci",
-                    "@infection"
-                ],
-                "rector": [
-                    "vendor/bin/rector --dry-run"
-                ],
-                "rector-fix": [
-                    "vendor/bin/rector"
-                ],
-                "ecs": [
-                    "vendor/bin/ecs check"
-                ],
-                "ecs-fix": [
-                    "vendor/bin/ecs check --fix"
-                ],
-                "fix": [
-                    "@rector-fix",
-                    "@ecs-fix"
-                ],
-                "phpstan": [
-                    "vendor/bin/phpstan analyse"
-                ],
-                "test": [
-                    "vendor/bin/tester tests -s -C"
-                ],
-                "test-coverage": [
-                    "vendor/bin/tester -s --coverage tests/reports/coverage.xml --coverage-src src -o junit:tests/reports/junit.xml tests"
-                ],
-                "test-htmlcoverage": [
-                    "vendor/bin/tester -s -C --coverage tests/reports/coverage.html --coverage-src src tests"
-                ],
-                "infection": [
-                    "vendor/bin/infection --threads=max --with-uncovered --show-mutations=0"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -2865,10 +2624,11 @@
                 "web-push"
             ],
             "support": {
-                "source": "https://github.com/raneomik/nette-pwa/tree/main",
-                "issues": "https://github.com/raneomik/nette-pwa/issues"
+                "issues": "https://github.com/raneomik/nette-pwa/issues",
+                "source": "https://github.com/raneomik/nette-pwa/tree/main"
             },
-            "time": "2026-12-07T00:24:55+00:00"
+            "time": "2026-12-07T00:24:55+00:00",
+            "published-time": "2026-12-07T00:25:05+00:00"
         },
         {
             "name": "raneomik/nette-rate-limiter",
@@ -2922,10 +2682,10 @@
                 "nette": {
                     "di-extensions": {
                         "rateLimiter": {
-                            "class": "Raneomik\\NetteRateLimiter\\Bridge\\DI\\RateLimiterExtension",
                             "args": [
                                 "%debugMode%"
-                            ]
+                            ],
+                            "class": "Raneomik\\NetteRateLimiter\\Bridge\\DI\\RateLimiterExtension"
                         }
                     }
                 }
@@ -2935,59 +2695,7 @@
                     "Raneomik\\NetteRateLimiter\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\Unit\\Raneomik\\NetteRateLimiter\\": "tests/Unit",
-                    "Tests\\Integration\\Raneomik\\NetteRateLimiter\\": "tests/Integration",
-                    "Tests\\Fixtures\\": "tests/fixtures"
-                }
-            },
-            "scripts": {
-                "ci": [
-                    "@rector",
-                    "@ecs",
-                    "@phpstan",
-                    "@test"
-                ],
-                "complete": [
-                    "@ci",
-                    "@infection"
-                ],
-                "rector": [
-                    "vendor/bin/rector --dry-run"
-                ],
-                "rector-fix": [
-                    "vendor/bin/rector"
-                ],
-                "ecs": [
-                    "vendor/bin/ecs check"
-                ],
-                "ecs-fix": [
-                    "vendor/bin/ecs check --fix"
-                ],
-                "fix": [
-                    "@rector-fix",
-                    "@ecs-fix"
-                ],
-                "phpstan": [
-                    "vendor/bin/phpstan analyse"
-                ],
-                "test": [
-                    "vendor/bin/tester tests -s -d apc.enable_cli=1"
-                ],
-                "test-coverage": [
-                    "vendor/bin/tester -s  -d apc.enable_cli=1 --coverage tests/reports/coverage.xml --coverage-src src -o junit:tests/reports/junit.xml tests"
-                ],
-                "test-htmlcoverage": [
-                    "vendor/bin/tester -s  -d apc.enable_cli=1 --coverage tests/reports/coverage.html --coverage-src src tests"
-                ],
-                "infection": [
-                    "vendor/bin/infection --threads=max --with-uncovered --show-mutations=0"
-                ],
-                "test-cleanup": [
-                    "rm -rf $(find tests -type d -name output) var tests/reports/*"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3001,10 +2709,11 @@
                 "throttle"
             ],
             "support": {
-                "source": "https://github.com/raneomik/nette-rate-limiter/tree/main",
-                "issues": "https://github.com/raneomik/nette-rate-limiter/issues"
+                "issues": "https://github.com/raneomik/nette-rate-limiter/issues",
+                "source": "https://github.com/raneomik/nette-rate-limiter/tree/main"
             },
-            "time": "2026-12-07T00:23:43+00:00"
+            "time": "2026-12-07T00:23:43+00:00",
+            "published-time": "2026-12-07T00:23:52+00:00"
         },
         {
             "name": "spomky-labs/base64url",
@@ -3079,12 +2788,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/pki-framework.git",
-                "reference": "3d7af9abb2f096675babf9b0b48384a74eafd62a"
+                "reference": "0cd34b635032f46fd067b28656aad45575f02e46"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/3d7af9abb2f096675babf9b0b48384a74eafd62a",
-                "reference": "3d7af9abb2f096675babf9b0b48384a74eafd62a",
+                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/0cd34b635032f46fd067b28656aad45575f02e46",
+                "reference": "0cd34b635032f46fd067b28656aad45575f02e46",
                 "shasum": ""
             },
             "require": {
@@ -3171,8 +2880,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-06T22:44:40+00:00",
-            "published-time": "2026-12-06T22:44:45+00:00"
+            "time": "2026-12-07T14:58:10+00:00",
+            "published-time": "2026-12-07T14:58:15+00:00"
         },
         {
             "name": "symfony/config",
@@ -3180,12 +2889,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/config.git",
-                "reference": "02d0abf53d5d267740e8023e0d32f1243d85d1c0"
+                "reference": "5c4d15036878592b5e406721fa149a804ae8b2b4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/config/zipball/02d0abf53d5d267740e8023e0d32f1243d85d1c0",
-                "reference": "02d0abf53d5d267740e8023e0d32f1243d85d1c0",
+                "url": "https://api.github.com/repos/symfony/config/zipball/5c4d15036878592b5e406721fa149a804ae8b2b4",
+                "reference": "5c4d15036878592b5e406721fa149a804ae8b2b4",
                 "shasum": ""
             },
             "require": {
@@ -3251,8 +2960,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T06:43:47+00:00",
-            "published-time": "2026-12-06T09:19:05+00:00"
+            "time": "2026-12-07T18:51:05+00:00",
+            "published-time": "2026-12-07T19:59:17+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -3406,12 +3115,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client.git",
-                "reference": "c2ba6641c455e311513599e7363db9bd3bde27ba"
+                "reference": "4c2a704f817bfde9d0752011402f1310031e169f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client/zipball/c2ba6641c455e311513599e7363db9bd3bde27ba",
-                "reference": "c2ba6641c455e311513599e7363db9bd3bde27ba",
+                "url": "https://api.github.com/repos/symfony/http-client/zipball/4c2a704f817bfde9d0752011402f1310031e169f",
+                "reference": "4c2a704f817bfde9d0752011402f1310031e169f",
                 "shasum": ""
             },
             "require": {
@@ -3503,8 +3212,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T22:22:39+00:00",
-            "published-time": "2026-12-05T22:25:34+00:00"
+            "time": "2026-12-07T19:34:53+00:00",
+            "published-time": "2026-12-07T19:59:10+00:00"
         },
         {
             "name": "symfony/http-client-contracts",
@@ -3596,12 +3305,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "75fc798faa900971e54d6928bb83501a4d5c680a"
+                "reference": "8e3fcab9612ecc043d2237e71aef623bddb07795"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/75fc798faa900971e54d6928bb83501a4d5c680a",
-                "reference": "75fc798faa900971e54d6928bb83501a4d5c680a",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/8e3fcab9612ecc043d2237e71aef623bddb07795",
+                "reference": "8e3fcab9612ecc043d2237e71aef623bddb07795",
                 "shasum": ""
             },
             "require": {
@@ -3671,8 +3380,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T13:06:55+00:00",
-            "published-time": "2026-12-06T17:28:36+00:00"
+            "time": "2026-12-07T18:51:05+00:00",
+            "published-time": "2026-12-07T19:59:16+00:00"
         },
         {
             "name": "symfony/lock",
@@ -4442,12 +4151,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/translation.git",
-                "reference": "cf0a89a19add849a891593599c5824a74133bdad"
+                "reference": "529d7642443c63fd07c6188545333de767a5874e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/cf0a89a19add849a891593599c5824a74133bdad",
-                "reference": "cf0a89a19add849a891593599c5824a74133bdad",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/529d7642443c63fd07c6188545333de767a5874e",
+                "reference": "529d7642443c63fd07c6188545333de767a5874e",
                 "shasum": ""
             },
             "require": {
@@ -4534,8 +4243,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T06:43:47+00:00",
-            "published-time": "2026-12-06T09:19:10+00:00"
+            "time": "2026-12-07T17:47:13+00:00",
+            "published-time": "2026-12-07T18:50:26+00:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -4803,12 +4512,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-library.git",
-                "reference": "f04599474d46d782106b9656f3d4a89aa8868794"
+                "reference": "17f967bb335d841dd735b928db5ecaeaef22703f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/f04599474d46d782106b9656f3d4a89aa8868794",
-                "reference": "f04599474d46d782106b9656f3d4a89aa8868794",
+                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/17f967bb335d841dd735b928db5ecaeaef22703f",
+                "reference": "17f967bb335d841dd735b928db5ecaeaef22703f",
                 "shasum": ""
             },
             "require": {
@@ -4886,8 +4595,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-04T08:34:22+00:00",
-            "published-time": "2026-12-04T08:50:23+00:00"
+            "time": "2026-12-07T10:55:24+00:00",
+            "published-time": "2026-12-07T13:03:29+00:00"
         },
         {
             "name": "web-token/jwt-rsa15",
@@ -5100,8 +4809,8 @@
             "version": "2.4.x-dev",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/ecc7ac6e8ed84545fe2f70366341ba1ff4c1d9e1",
-                "reference": "ecc7ac6e8ed84545fe2f70366341ba1ff4c1d9e1",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/a7b656e09a79801ee7dadbab581f9b4c2c9c0f6a",
+                "reference": "a7b656e09a79801ee7dadbab581f9b4c2c9c0f6a",
                 "shasum": ""
             },
             "require": {
@@ -5158,8 +4867,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-06T17:11:16+00:00",
-            "published-time": "2026-12-06T20:26:50+00:00"
+            "time": "2026-12-07T17:04:51+00:00",
+            "published-time": "2026-12-07T17:05:35+00:00"
         },
         {
             "name": "phpstan/phpstan-nette",
@@ -5272,29 +4981,7 @@
                     "Raneomik\\TracyDarkMode\\": "src/"
                 }
             },
-            "scripts": {
-                "test": [
-                    "@php tests/smoke.php"
-                ],
-                "rector": [
-                    "vendor/bin/rector"
-                ],
-                "ecs": [
-                    "vendor/bin/ecs"
-                ],
-                "ecs-fix": [
-                    "vendor/bin/ecs --fix"
-                ],
-                "phpstan": [
-                    "vendor/bin/phpstan analyse --no-progress"
-                ],
-                "ci": [
-                    "@rector",
-                    "@ecs",
-                    "@phpstan",
-                    "@test"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -5307,10 +4994,11 @@
                 "tracy"
             ],
             "support": {
-                "source": "https://github.com/raneomik/tracy-dark-mode/tree/main",
-                "issues": "https://github.com/raneomik/tracy-dark-mode/issues"
+                "issues": "https://github.com/raneomik/tracy-dark-mode/issues",
+                "source": "https://github.com/raneomik/tracy-dark-mode/tree/main"
             },
-            "time": "2026-12-06T19:57:57+00:00"
+            "time": "2026-12-06T19:57:57+00:00",
+            "published-time": "2026-12-06T19:58:05+00:00"
         },
         {
             "name": "rector/rector",
@@ -5318,12 +5006,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "f0277461189b7741697dfc34585f6d0ddd76cc99"
+                "reference": "bafc9cd4a804b8562a069ab4ffc139e704ef65dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/f0277461189b7741697dfc34585f6d0ddd76cc99",
-                "reference": "f0277461189b7741697dfc34585f6d0ddd76cc99",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/bafc9cd4a804b8562a069ab4ffc139e704ef65dd",
+                "reference": "bafc9cd4a804b8562a069ab4ffc139e704ef65dd",
                 "shasum": ""
             },
             "require": {
@@ -5369,8 +5057,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T00:20:14+00:00",
-            "published-time": "2026-12-07T00:20:21+00:00"
+            "time": "2026-12-07T15:19:43+00:00",
+            "published-time": "2026-12-07T15:19:50+00:00"
         },
         {
             "name": "symplify/easy-coding-standard",

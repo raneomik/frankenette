@@ -1,18 +1,13 @@
 {
   "name": "raneomik/frankenette",
-  "description": "Nette + FrankenPHP + Mercure ",
+  "description": "Nette + FrankenPHP (worker mode) + Mercure: project skeleton with live demos",
   "keywords": [
     "nette",
     "frankenphp",
     "mercure"
   ],
   "type": "project",
-  "license": [
-    "MIT",
-    "BSD-3-Clause",
-    "GPL-2.0-only",
-    "GPL-3.0-only"
-  ],
+  "license": "MIT",
   "require": {
     "php": ">= 8.5",
     "nette/application": "^3.3",
@@ -30,8 +25,6 @@
     "latte/latte": "^3.0",
     "tracy/tracy": "^2.10",
     "raneomik/nette-mercure": "dev-main",
-    "navisborealis/wonderwords-php": "^1.4",
-    "fakerphp/faker": "^1.24",
     "minishlink/web-push": "^11.0",
     "nyholm/psr7": "^1.8",
     "raneomik/nette-pwa": "dev-main",
@@ -62,26 +55,9 @@
       "php-http/discovery": true
     }
   },
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/raneomik/nette-frankenphp-runtime"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/raneomik/nette-mercure"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/raneomik/nette-pwa"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/raneomik/nette-rate-limiter"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/raneomik/tracy-dark-mode"
-    }
-  ]
+  "scripts": {
+    "post-create-project-cmd": [
+      "php -r \"file_exists('.env') || file_put_contents('.env', str_replace('change-me', bin2hex(random_bytes(32)), file_get_contents('.env.example')));\""
+    ]
+  }
 }

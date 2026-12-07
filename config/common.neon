@@ -102,6 +102,12 @@ rateLimiter:
             interval: 10 seconds
             key: global
 
+        # native notification demo: to the visitor's own browser only, a few per minute is plenty
+        push-demo:
+            policy: fixed_window
+            limit: 3
+            interval: 30 seconds
+
 assets:
     mapping:
         default:

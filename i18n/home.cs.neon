@@ -15,3 +15,14 @@ toastAll: Poslat toast všem
 toastTurbo: Poslat toast přes Turbo Streams
 hello: Zdravím z Mercure!
 helloTurbo: "Zdravím z Mercure, přes Turbo Streams!"
+pushDemo: Nativní notifikace
+pushOff: 🔕 Zapnout notifikace
+pushOn: "🔔 Notifikace zapnuté (kliknutím vypnete)"
+pushWaiting: ⏳ Žádám o povolení…
+pushBlocked: 🔕 Notifikace jsou v tomto prohlížeči blokované
+pushInstall: 📲 Pro notifikace si přidejte aplikaci na plochu
+pushError: 🔕 Notifikace nejsou dostupné
+pushSend: 📲 Pošlete mi notifikaci
+pushHint: "Posílá ji server přes push službu vašeho prohlížeče: zkuste to s touto kartou na pozadí."
+pushTitle: frankenette
+pushBody: "Zdravím z nette-pwa! Přišla přes Web Push, ne přes stránku."

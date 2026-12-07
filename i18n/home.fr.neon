@@ -15,3 +15,14 @@ toastAll: Envoyer un toast à tous
 toastTurbo: Envoyer un toast avec Turbo Streams
 hello: "Bonjour de la part de Mercure\u202F!"
 helloTurbo: "Bonjour de la part de Mercure, via Turbo Streams\u202F!"
+pushDemo: Notifications natives
+pushOff: 🔕 Activer les notifications
+pushOn: "🔔 Notifications activées (cliquer pour couper)"
+pushWaiting: ⏳ Demande d'autorisation…
+pushBlocked: 🔕 Notifications bloquées dans ce navigateur
+pushInstall: "📲 Ajoutez l'appli à l'écran d'accueil pour recevoir les notifications"
+pushError: 🔕 Notifications indisponibles
+pushSend: 📲 M'envoyer une notification
+pushHint: "Envoyée par le serveur via le service push de votre navigateur\u202F: essayez avec cet onglet en arrière-plan."
+pushTitle: frankenette
+pushBody: "Bonjour de la part de nette-pwa\u202F! Elle est passée par Web Push, pas par la page."

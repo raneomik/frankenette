@@ -21,14 +21,18 @@ The home page holds live demos: toasts broadcast to every visitor, as plain Merc
 
 ## Getting started
 
-Requires Docker with Compose (PHP 8.4+, Composer and Node only for the built-in server mode).
+Requires Docker with Compose, plus PHP 8.5+ and Composer to create the project
+(Node only for the built-in server mode).
 
 ```bash
-git clone https://github.com/raneomik/frankenette
-cd frankenette
+composer create-project raneomik/frankenette my-app \
+  --repository='{"type": "vcs", "url": "https://github.com/raneomik/frankenette"}'
+cd my-app    # .env was generated, with a random MERCURE_JWT_SECRET
 make build   # FrankenPHP in the background (dev: hot reload, Xdebug, debug mode)
 make certs   # once, from WSL: trust the local Caddy CA in Windows (bin/certs -h for other targets)
 ```
+
+From a `git clone` instead: `composer install && composer run-script post-create-project-cmd` creates the `.env`.
 
 Then open <https://localhost:8000> (ports by default), in two browsers to watch the live updates.
 
@@ -48,6 +52,18 @@ Then open <https://localhost:8000> (ports by default), in two browsers to watch 
 
 The multiplayer games (Rock · Paper · Scissors · Lizard · Spock, Tic-Tac-Toe) and their engine moved to
 [raneomik/frankenette-games](https://github.com/raneomik/frankenette-games), built on this stack.
+
+## Make it yours
+
+The live demos are a starting point, not a dependency. To start from a blank page:
+
+- **Home**: `app/Presentation/Home/` (the `dispatch` signal, `test*.latte`, `parts/`) and `i18n/home.*.neon`;
+- **Mercure topic** `turbo-test-topic` in `App\Model\Service\TopicAccess`, the `dispatch` and `dispatch-all`
+  limiters in `config/common.neon`;
+- **Branding**: the PWA manifest (`pwa:` in `config/common.neon`), the footer of `app/Presentation/@layout.latte`,
+  `assets/img/og.png` and `ogImageAlt` in `i18n/app.*.neon`;
+- **Deployment**: `.github/workflows/deploy.yml` needs the secrets and the `APP_URL` variable listed in
+  [.docker/deploy/README.md](.docker/deploy/README.md); without them the deploy job of a version tag fails (the image is still built and pushed).
 
 ## License
 

@@ -113,6 +113,25 @@
                 {_'home.toastTurbo'}
             </a>
 
+            {* native notifications (nette-pwa): the send button only shows once the toggle is on (peer + aria-pressed) *}
+            <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.pushDemo'}</p>
+            <div class="sm:col-span-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button"
+                        class="btn btn-dash peer"
+                        data-pwa-push="{$pushDemoTopic}"
+                        data-pwa-off="{_'home.pushOff'}"
+                        data-pwa-on="{_'home.pushOn'}"
+                        data-pwa-waiting="{_'home.pushWaiting'}"
+                        data-pwa-blocked="{_'home.pushBlocked'}"
+                        data-pwa-install="{_'home.pushInstall'}"
+                        data-pwa-error="{_'home.pushError'}"
+                >{_'home.pushOff'}</button>
+                <a n:href="notifyMe!" rel="nofollow" class="btn btn-dash ajax hidden peer-aria-pressed:inline-flex">
+                    {_'home.pushSend'}
+                </a>
+            </div>
+            <p class="sm:col-span-2 text-xs opacity-80">{_'home.pushHint'}</p>
+
             <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.games'}</p>
             <a href="//minigames.raneomik.fr" target="_blank" class="sm:col-span-2 btn btn-primary w-xs m-auto">
                 {_'home.play'}
