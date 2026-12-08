@@ -77,12 +77,18 @@ pwa:
     manifest:
         name: frankenette
         shortName: frankenette
+        id: /  # same as the implicit one (start_url): installs keep it; the key of minigames' web-app-origin-association
         description: 'Nette + FrankenPHP + Mercure: real-time demos'
         backgroundColor: '#11161c'
         themeColor: '#11161c'
         icons:  # make pwa-icon
             - {src: 'img:pwa-icon', sizes: any, type: image/svg+xml, purpose: any}
             - {src: 'img:pwa-icon', sizes: any, type: image/svg+xml, purpose: maskable}
+        extra:
+            # the games open inside this app (Chromium desktop), confirmed by
+            # https://minigames.raneomik.fr/.well-known/web-app-origin-association (frankenette-games)
+            scope_extensions:
+                - {type: origin, origin: 'https://minigames.raneomik.fr'}
     push:
         vapid:  # empty (Bootstrap: VAPID_* env) = push off, the opt-in button stays hidden
             publicKey: %vapidPublicKey%
