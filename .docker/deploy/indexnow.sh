@@ -2,7 +2,7 @@
 # indexnow.sh — tells IndexNow engines (Bing, Seznam, Yandex, Naver...) about the URLs of the sitemap;
 # Google does not take part (Search Console only). deploy.sh runs it after each deployment, with the
 # INDEXNOW_KEY of app.env (the key the app serves as $APP_URL/<key>.txt). By hand, on the VPS:
-#   APP_URL=https://app.example.com INDEXNOW_KEY=… bash indexnow.sh
+#   APP_URL=https://frankenette.raneomik.fr INDEXNOW_KEY=… bash indexnow.sh
 # Needs curl and jq.
 set -euo pipefail
 

@@ -21,7 +21,7 @@ final class TestContainer
     {
         $configurator = new Configurator();
         new Bootstrap($configurator)->prepare();
-        $tempDir = sys_get_temp_dir() . '/frankenette-tests';
+        $tempDir = \dirname(__DIR__, 2) . '/var/temp/tests'; // per project: a shared /tmp dir mixes the compiled caches of sibling apps
         @mkdir($tempDir . '/sessions', recursive: true);
         $configurator
             ->setTempDirectory($tempDir)

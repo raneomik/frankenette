@@ -93,7 +93,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: ${{ vars.APP_URL }}
+      url: https://frankenette.raneomik.fr
     env:
       VPS_USER: ${{ secrets.VPS_USER }}
       VPS_HOST: ${{ secrets.VPS_HOST }}
