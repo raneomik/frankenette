@@ -2525,12 +2525,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/nette-pwa.git",
-                "reference": "061634a991a32d053b3797511e950457e9088e02"
+                "reference": "f2baaf09d63fae203724169a4dc833fbb8224975"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/nette-pwa/zipball/061634a991a32d053b3797511e950457e9088e02",
-                "reference": "061634a991a32d053b3797511e950457e9088e02",
+                "url": "https://api.github.com/repos/raneomik/nette-pwa/zipball/f2baaf09d63fae203724169a4dc833fbb8224975",
+                "reference": "f2baaf09d63fae203724169a4dc833fbb8224975",
                 "shasum": ""
             },
             "require": {
@@ -2605,8 +2605,8 @@
                 "issues": "https://github.com/raneomik/nette-pwa/issues",
                 "source": "https://github.com/raneomik/nette-pwa/tree/main"
             },
-            "time": "2026-12-07T00:24:55+00:00",
-            "published-time": "2026-12-08T19:40:32+00:00"
+            "time": "2026-12-09T13:47:35+00:00",
+            "published-time": "2026-12-09T13:47:50+00:00"
         },
         {
             "name": "raneomik/nette-rate-limiter",
@@ -3093,12 +3093,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-client.git",
-                "reference": "9fd28559500ddebe51f52e11edab0244f831db2a"
+                "reference": "40280bbde650234d25bdd279dbc27118f6c04ccf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-client/zipball/9fd28559500ddebe51f52e11edab0244f831db2a",
-                "reference": "9fd28559500ddebe51f52e11edab0244f831db2a",
+                "url": "https://api.github.com/repos/symfony/http-client/zipball/40280bbde650234d25bdd279dbc27118f6c04ccf",
+                "reference": "40280bbde650234d25bdd279dbc27118f6c04ccf",
                 "shasum": ""
             },
             "require": {
@@ -3190,8 +3190,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T15:34:46+00:00",
-            "published-time": "2026-12-08T15:55:15+00:00"
+            "time": "2026-12-09T11:01:33+00:00",
+            "published-time": "2026-12-09T11:08:57+00:00"
         },
         {
             "name": "symfony/http-client-contracts",
@@ -3367,12 +3367,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/lock.git",
-                "reference": "98031d10745ac05653e84400612dc58d76a81e25"
+                "reference": "83b62f20433b5c442c34c3d2c27c72033c579c8b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/lock/zipball/98031d10745ac05653e84400612dc58d76a81e25",
-                "reference": "98031d10745ac05653e84400612dc58d76a81e25",
+                "url": "https://api.github.com/repos/symfony/lock/zipball/83b62f20433b5c442c34c3d2c27c72033c579c8b",
+                "reference": "83b62f20433b5c442c34c3d2c27c72033c579c8b",
                 "shasum": ""
             },
             "require": {
@@ -3446,8 +3446,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T19:45:44+00:00",
-            "published-time": "2026-12-08T19:50:41+00:00"
+            "time": "2026-12-09T08:02:01+00:00",
+            "published-time": "2026-12-09T08:11:33+00:00"
         },
         {
             "name": "symfony/mercure",
@@ -4846,7 +4846,7 @@
                 }
             ],
             "time": "2026-12-08T17:13:23+00:00",
-            "published-time": "2026-12-08T17:14:12+00:00"
+            "published-time": "2026-12-09T08:37:56+00:00"
         },
         {
             "name": "phpstan/phpstan-nette",
@@ -4984,12 +4984,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "e20fb51921c209ed04cd1470fee9560bd2729dd5"
+                "reference": "6efb0135e02b362dace5e69a42294eb33222eb5f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/e20fb51921c209ed04cd1470fee9560bd2729dd5",
-                "reference": "e20fb51921c209ed04cd1470fee9560bd2729dd5",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/6efb0135e02b362dace5e69a42294eb33222eb5f",
+                "reference": "6efb0135e02b362dace5e69a42294eb33222eb5f",
                 "shasum": ""
             },
             "require": {
@@ -5036,8 +5036,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-08T22:22:14+00:00",
-            "published-time": "2026-12-08T22:22:21+00:00"
+            "time": "2026-12-09T13:04:38+00:00",
+            "published-time": "2026-12-09T13:04:45+00:00"
         },
         {
             "name": "symplify/easy-coding-standard",

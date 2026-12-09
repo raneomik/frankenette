@@ -23,6 +23,7 @@ pushBlocked: 🔕 Notifications bloquées dans ce navigateur
 pushInstall: "📲 Ajoutez l'appli à l'écran d'accueil pour recevoir les notifications"
 pushError: 🔕 Notifications indisponibles
 pushSend: 📲 M'envoyer une notification
-pushHint: "Envoyée par le serveur via le service push de votre navigateur\u202F: essayez avec cet onglet en arrière-plan."
+pushSendLater: "⏳ Dans 5 s (changez d'onglet d'ici là)"
+pushHint: "Envoyée par le serveur via le service push de votre navigateur, affichée même avec cette page au premier plan\u202F; avec le délai, passez l'onglet ou l'appli en arrière-plan."
 pushTitle: frankenette
 pushBody: "Bonjour de la part de nette-pwa\u202F! Elle est passée par Web Push, pas par la page."

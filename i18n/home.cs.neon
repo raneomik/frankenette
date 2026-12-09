@@ -23,6 +23,7 @@ pushBlocked: 🔕 Notifikace jsou v tomto prohlížeči blokované
 pushInstall: 📲 Pro notifikace si přidejte aplikaci na plochu
 pushError: 🔕 Notifikace nejsou dostupné
 pushSend: 📲 Pošlete mi notifikaci
-pushHint: "Posílá ji server přes push službu vašeho prohlížeče: zkuste to s touto kartou na pozadí."
+pushSendLater: "⏳ Za 5 s (mezitím přepněte kartu)"
+pushHint: "Posílá ji server přes push službu vašeho prohlížeče, zobrazí se i s touto stránkou v popředí; se zpožděním dejte kartu nebo aplikaci na pozadí."
 pushTitle: frankenette
 pushBody: "Zdravím z nette-pwa! Přišla přes Web Push, ne přes stránku."

@@ -19,6 +19,7 @@ application:
 
 
 di:
+    lazy: yes
     export:
         parameters: yes
         tags: '%debugMode%'
