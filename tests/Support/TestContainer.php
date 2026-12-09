@@ -12,6 +12,9 @@ use Nette\Http\IRequest;
 
 final class TestContainer
 {
+    // per project: a shared /tmp dir mixes the compiled caches of sibling apps; wiped around each run (tests/setup.php)
+    public const string TempDir = __DIR__ . '/../../var/temp/tests';
+
     private static ?string $database = null;
 
     /**
@@ -21,7 +24,7 @@ final class TestContainer
     {
         $configurator = new Configurator();
         new Bootstrap($configurator)->prepare();
-        $tempDir = \dirname(__DIR__, 2) . '/var/temp/tests'; // per project: a shared /tmp dir mixes the compiled caches of sibling apps
+        $tempDir = self::TempDir;
         @mkdir($tempDir . '/sessions', recursive: true);
         $configurator
             ->setTempDirectory($tempDir)
