@@ -29,7 +29,7 @@ To start a project of your own, use the blank
 ```bash
 git clone https://github.com/raneomik/frankenette
 cd frankenette
-composer install && composer run-script post-create-project-cmd   # .env, with a random MERCURE_JWT_SECRET
+cp .env.example .env   # then set MERCURE_JWT_SECRET (openssl rand -hex 32)
 make build   # FrankenPHP in the background (dev: hot reload, Xdebug, debug mode)
 make certs   # once, from WSL: trust the local Caddy CA in Windows (bin/certs -h for other targets)
 ```

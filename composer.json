@@ -12,10 +12,10 @@
     "php": ">= 8.5",
     "nette/application": "^3.3",
     "nette/assets": "^1.0",
-    "nette/bootstrap": "^3.3",
+    "nette/bootstrap": "^3.3@RC",
     "nette/caching": "^4.0",
     "nette/database": "^3.2",
-    "nette/di": "^3.2",
+    "nette/di": "^3.3@RC",
     "nette/forms": "^3.3",
     "nette/http": "^3.3",
     "nette/mail": "^4.0",
@@ -54,10 +54,5 @@
     "allow-plugins": {
       "php-http/discovery": true
     }
-  },
-  "scripts": {
-    "post-create-project-cmd": [
-      "php -r \"file_exists('.env') || file_put_contents('.env', str_replace('change-me', bin2hex(random_bytes(32)), file_get_contents('.env.example')));\""
-    ]
   }
 }
