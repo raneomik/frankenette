@@ -136,9 +136,9 @@
             <p class="sm:col-span-2 text-xs opacity-80">{_'home.pushHint'}</p>
 
             <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.games'}</p>
-            {* minigames, served under /games/ of this site (its deploy: APP_MOUNT_PREFIX=/games): in this PWA's scope,
-               so the installed app keeps it in its window; no target, a new browsing context would leave it *}
-            <a href="{$basePath}/games/{locale()}" class="sm:col-span-2 btn btn-primary w-xs m-auto">
+            {* minigames, a site of its own: out of this PWA's scope, the installed app opens it in the browser
+               (or in the minigames app, when installed too) *}
+            <a href="https://minigames.raneomik.fr/{locale()}" class="sm:col-span-2 btn btn-primary w-xs m-auto">
                 {_'home.play'}
             </a>
         </div>

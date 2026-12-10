@@ -98,14 +98,6 @@ final readonly class Bootstrap implements ApplicationBootstrap
                 // php -r 'require "vendor/autoload.php"; print_r(Minishlink\WebPush\VAPID::createVapidKeys());'
                 'vapidPublicKey' => (string) getenv('VAPID_PUBLIC_KEY'),
                 'vapidPrivateKey' => (string) getenv('VAPID_PRIVATE_KEY'),
-                // e.g. "https://minigames.raneomik.fr": origins the installed app opens in its own window (pwa: manifest: extra)
-                'pwaScopeExtensions' => array_map(
-                    static fn (string $origin): array => [
-                        'type' => 'origin',
-                        'origin' => $origin,
-                    ],
-                    $this->listFromEnv('PWA_SCOPE_ORIGINS'),
-                ),
                 // IndexNow (Bing, Seznam, Yandex...): served as /<key>.txt, empty = off
                 'indexNowKey' => (string) getenv('INDEXNOW_KEY'),
                 // Umami (audience measurement without cookies): both empty = no tracker, e.g. in dev

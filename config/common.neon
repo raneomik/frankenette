@@ -84,10 +84,6 @@ pwa:
         icons:  # make pwa-icon
             - {src: 'img:pwa-icon', sizes: any, type: image/svg+xml, purpose: any}
             - {src: 'img:pwa-icon', sizes: any, type: image/svg+xml, purpose: maskable}
-        extra:
-            # other origins opened inside this app (Chromium desktop), each confirming it in its
-            # /.well-known/web-app-origin-association (external to integrate: HOST_WEB_APP); PWA_SCOPE_ORIGINS env
-            scope_extensions: %pwaScopeExtensions%
     push:
         vapid:  # empty (Bootstrap: VAPID_* env) = push off, the opt-in button stays hidden
             publicKey: %vapidPublicKey%

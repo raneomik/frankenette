@@ -17,5 +17,5 @@ Assert::contains('do=dispatch', $html);
 // native notification demo: a topic of the visitor's own, and the signal that notifies only them
 Assert::match('%A%data-pwa-push="push-demo/%h%"%A%', $html);
 Assert::contains('do=notifyMe', $html);
-Assert::contains('/games/en"', $html); // minigames, mounted under /games/ of this site
+Assert::contains('https://minigames.raneomik.fr/en"', $html); // minigames, a site of its own
 Assert::notContains('home.', $html);
