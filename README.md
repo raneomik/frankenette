@@ -21,7 +21,7 @@ The home page holds live demos: toasts broadcast to every visitor, as plain Merc
 
 ## Getting started
 
-Requires Docker with Compose, plus PHP 8.5+ and Composer (Node only for the built-in server mode).
+Requires Docker with Compose and make (Linux or WSL). PHP, Composer and Node on the host only for `make php` and the assets/TS targets.
 
 To start a project of your own, use the blank
 [raneomik/frankenette-skeleton](https://github.com/raneomik/frankenette-skeleton) instead.
@@ -31,7 +31,7 @@ git clone https://github.com/raneomik/frankenette
 cd frankenette
 cp .env.example .env   # then set MERCURE_JWT_SECRET (openssl rand -hex 32)
 make build   # FrankenPHP in the background (dev: hot reload, Xdebug, debug mode)
-make certs   # once, from WSL: trust the local Caddy CA in Windows (bin/certs -h for other targets)
+make certs   # once: trust the local Caddy CA (Windows store from WSL, system + Chrome/Firefox on Linux)
 ```
 
 Then open <https://localhost:8000> (ports by default), in two browsers to watch the live updates.
@@ -40,13 +40,13 @@ Then open <https://localhost:8000> (ports by default), in two browsers to watch 
 |---|---|
 | `make up` / `start` / `down` / `restart` | FrankenPHP in the background / foreground / stop / restart |
 | `make build` | (Re)build the image |
-| `make php` | Same app on the PHP built-in server (`http://localhost:8000`) |
+| `make php` | Same app on the PHP built-in server, host PHP (`http://localhost:8000`) |
 | `make migrate` / `migration name=…` / `rollback` | dbmate migrations|
-| `make test` | Nette Tester suite (runs in the app container) |
-| `make certs` | Move FrankenPHP tls certificates & load them in navigator (wsl) |
+| `make test` / `stan` / `ecs` / `rector` / `ci` | QA, in the app container (`make up` first) |
+| `make certs` | Trust the FrankenPHP local CA (WSL → Windows, Linux → system + browsers; `bin/certs` for remove/check) |
 | `make monitor` | Grafana on `:3000` (admin/admin), Dozzle on `:8888` |
 
-`make` lists every target; append `PROD=1` to disable debug mode, `PORT=448` to set the port to run on, `V=-v` to print the executed commands.
+`make` lists every target; append `PROD=1` to run the prod image (no debug), `PORT=448` to set the port to run on. Vendors are installed in the container whenever `composer.lock` changes.
 
 ## Games
 

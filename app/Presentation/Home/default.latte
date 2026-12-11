@@ -66,9 +66,10 @@
                             {include tRoot('_icon/github.svg.latte'), class: 'size-5'}
                     </a>
                     <br>
-                    ({_'app.and'} <a href="//github.com/raneomik/tracy-dark-mode"
-                                     target="_blank"
-                                     class="inline-flex items-center gap-1 text-primary underline hover:no-underline"
+                    ({_'app.and'}
+                        <a href="//github.com/raneomik/tracy-dark-mode"
+                           target="_blank"
+                           class="inline-flex items-center gap-1 text-primary underline hover:no-underline"
                     >
                             tracy-dark-mode
                             {include tRoot('_icon/github.svg.latte'), class: 'size-5'}
@@ -136,9 +137,9 @@
             <p class="sm:col-span-2 text-xs opacity-80">{_'home.pushHint'}</p>
 
             <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.games'}</p>
-            {* minigames, a site of its own: out of this PWA's scope, the installed app opens it in the browser
-               (or in the minigames app, when installed too) *}
-            <a href="https://minigames.raneomik.fr/{locale()}" class="sm:col-span-2 btn btn-primary w-xs m-auto">
+            <a href="//minigames.raneomik.fr/{locale()}"
+               target="_blank"
+               class="sm:col-span-2 btn btn-primary w-xs m-auto">
                 {_'home.play'}
             </a>
         </div>
