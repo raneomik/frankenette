@@ -52,10 +52,10 @@
             <div class="tab-content relative bg-base-100 border-base-300">
                 {include copyButton, target: 'php-snippet'}
                 <x-code data-lang="php" id="php-snippet" n:syntax="off">
-                    use Raneomik\NetteMercure\BroadcasterInterface;
+                    use Raneomik\NetteMercure\Broadcaster;
 
                     #[Inject]
-                    public BroadcasterInterface $broadcaster;
+                    public Broadcaster $broadcaster;
 
                     public function someAction(): void
                     {

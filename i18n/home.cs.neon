@@ -27,3 +27,20 @@ pushSendLater: "⏳ Za 5 s (mezitím přepněte kartu)"
 pushHint: "Posílá ji server přes push službu vašeho prohlížeče, zobrazí se i s touto stránkou v popředí; se zpožděním dejte kartu nebo aplikaci na pozadí."
 pushTitle: frankenette
 pushBody: "Zdravím z nette-pwa! Přišla přes Web Push, ne přes stránku."
+jobDemo:
+    title: Asynchronní úloha
+    run: "⚙️ Spustit úlohu na pozadí"
+    follow: "👀 Sledovat běžící úlohu"
+    intro: "Zařazena do fronty přes Symfony Messenger (transport Doctrine nad SQLite), zpracovaná samostatným konzumentem: každý krok se na tuto stránku vrací přes Mercure."
+    hint: "Úloha poběží dál, i když toto okno zavřete."
+    close: Zavřít
+    waiting: "Ve frontě, čeká na workera…"
+    picked: "Worker převzal zprávu (pid %pid%)"
+    fetching: "Načítání %count% zdrojů dat"
+    slow: "Zdroj %n% odpovídá pomalu, další pokus…"
+    fetched: "Zdroj %n%/%count% načten za %ms% ms"
+    resizing: "Změna velikosti %count% obrázků"
+    resized: "image-%n%.webp (%kb% kB)"
+    report: Generování přehledu
+    done: "Hotovo za %seconds% s"
+    failed: "Úloha selhala (podrobnosti v logu workera)"

@@ -27,3 +27,20 @@ pushSendLater: "⏳ In 5 s (switch tabs meanwhile)"
 pushHint: "Sent by the server through your browser's push service, shown even with this page in front; with the delay, put the tab or the app in the background."
 pushTitle: frankenette
 pushBody: "Hello from nette-pwa! This came through Web Push, not through the page."
+jobDemo:
+    title: Async job
+    run: "⚙️ Run a job in the background"
+    follow: "👀 Follow the running job"
+    intro: "Queued with Symfony Messenger (Doctrine transport on SQLite), run by a separate consumer: each step comes back to this page through Mercure."
+    hint: The job keeps running if you close this window.
+    close: Close
+    waiting: "Queued, waiting for a worker…"
+    picked: "Worker picked the message up (pid %pid%)"
+    fetching: "Fetching %count% data sources"
+    slow: "Source %n% is slow to answer, retrying…"
+    fetched: "Source %n%/%count% fetched in %ms% ms"
+    resizing: "Resizing %count% images"
+    resized: "image-%n%.webp (%kb% kB)"
+    report: Generating the report
+    done: "Done in %seconds% s"
+    failed: "The job failed (details in the worker logs)"

@@ -51,6 +51,22 @@ final readonly class Bootstrap implements ApplicationBootstrap
         return $container;
     }
 
+    /**
+     * bin/console (Messenger consumer...): the app's container, plus the commands and the hub address of the CLI
+     */
+    public function createConsoleContainer(): Container
+    {
+        $this->prepare();
+
+        return $this->configurator
+            ->addConfig($this->rootDir . '/config/cli.neon')
+            ->addDynamicParameters([
+                // e.g. http://app/.well-known/mercure (compose: an internal address of the app's Caddy site)
+                'mercureUrl' => (string) getenv('MERCURE_URL'),
+            ])
+            ->createContainer();
+    }
+
     public function initializeEnvironment(): void
     {
         FileSystem::createDir($this->rootDir . '/var/temp/sessions');

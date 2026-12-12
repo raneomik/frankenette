@@ -1,0 +1,9 @@
+{contentType text/html}
+
+<turbo-stream n:if="null !== $progress" action="update" target="job-demo-progress">
+    <template>{include '_jobDemoProgress.latte', value: $progress}</template>
+</turbo-stream>
+
+<turbo-stream action="append" target="job-demo-console">
+    <template>{include '_jobDemoLine.latte', line: $line, params: $params, level: $level, ended: $ended}</template>
+</turbo-stream>

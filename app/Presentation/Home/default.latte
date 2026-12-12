@@ -136,8 +136,57 @@
             </div>
             <p class="sm:col-span-2 text-xs opacity-80">{_'home.pushHint'}</p>
 
+            {* async job (Messenger + Mercure): the page listens to the visitor's topic before the job is queued *}
+            <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.jobDemo.title'}</p>
+            <x-job-demo class="sm:col-span-2" data-turbo-listen="{$jobDemoTopic}">
+                <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+                    <a n:href="runJobDemo!" rel="nofollow" class="btn btn-dash ajax" data-job-demo-run>
+                        {_'home.jobDemo.run'}
+                    </a>
+                    {* while a job runs (this page launched it, or it was running at load): reopens the modal as it is *}
+                    <span id="job-demo-follow" n:attr="data-refetch-on-connect: $jobDemo ? '' : null">
+                        <button type="button" n:class="btn, btn-dash, ! $jobDemo ? hidden" data-job-demo-follow>
+                            {_'home.jobDemo.follow'}
+                        </button>
+                    </span>
+                </div>
+                <dialog class="modal" aria-labelledby="job-demo-title">
+                    <div class="modal-box max-w-2xl">
+                        <h2 id="job-demo-title" class="text-lg font-bold">{_'home.jobDemo.title'}</h2>
+                        <div class="mt-4 flex flex-col items-center gap-6 sm:flex-row">
+                            {* where the running job stands, if any (JobDemoProgress): a reload resumes it, refetched once
+                               Mercure is connected for the steps published in between (mercure-fixes.ts) *}
+                            <div id="job-demo-progress" class="shrink-0" n:attr="data-refetch-on-connect: $jobDemo ? '' : null">
+                                {include '_jobDemoProgress.latte', value: $jobDemo?->progress ?? 0}
+                            </div>
+                            <div id="job-demo-console" role="log" aria-live="polite" n:attr="data-refetch-on-connect: $jobDemo ? '' : null"
+                                 class="mockup-code h-64 w-full overflow-y-auto text-left text-sm">
+                                {if $jobDemo}
+                                    {foreach $jobDemo->lines as $step}
+                                        {include '_jobDemoLine.latte', line: $step['line'], params: $step['params'], level: $step['level']}
+                                    {/foreach}
+                                {else}
+                                    {include '_jobDemoLine.latte', line: 'home.jobDemo.waiting', params: [], level: 'info'}
+                                {/if}
+                            </div>
+                        </div>
+                        <p class="mt-3 text-xs opacity-80">{_'home.jobDemo.hint'}</p>
+                        <div class="modal-action">
+                            <form method="dialog"><button class="btn">{_'home.jobDemo.close'}</button></form>
+                        </div>
+                    </div>
+                    <form method="dialog" class="modal-backdrop"><button>{_'home.jobDemo.close'}</button></form>
+                </dialog>
+                {* what a new job starts from *}
+                <template data-job-demo-initial="progress">{include '_jobDemoProgress.latte', value: 0}</template>
+                <template data-job-demo-initial="console">
+                    {include '_jobDemoLine.latte', line: 'home.jobDemo.waiting', params: [], level: 'info'}
+                </template>
+            </x-job-demo>
+            <p class="sm:col-span-2 text-xs opacity-80">{_'home.jobDemo.intro'}</p>
+
             <p class="sm:col-span-2 text-xs tracking-widest uppercase opacity-80 mt-3">{_'home.games'}</p>
-            <a href="//minigames.raneomik.fr/{locale()}"
+            <a href="https://minigames.raneomik.fr/{locale()}"
                target="_blank"
                class="sm:col-span-2 btn btn-primary w-xs m-auto">
                 {_'home.play'}

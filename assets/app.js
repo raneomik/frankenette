@@ -7,6 +7,7 @@ import './js/components/xconfetti';
 import './js/components/xtheme-switch';
 import './js/components/xclipboard';
 import './js/components/xcode';
+import './js/components/xjob-demo';
 
 import './js/mercure-client';
 import './js/turbo-client';
