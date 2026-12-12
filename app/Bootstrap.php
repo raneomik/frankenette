@@ -63,6 +63,8 @@ final readonly class Bootstrap implements ApplicationBootstrap
             ->addDynamicParameters([
                 // e.g. http://app/.well-known/mercure (compose: an internal address of the app's Caddy site)
                 'mercureUrl' => (string) getenv('MERCURE_URL'),
+                // the hub's issuer, same default as in the Caddyfile
+                'mercureIssuer' => getenv('MERCURE_ISSUER') ?: 'https://localhost',
             ])
             ->createContainer();
     }

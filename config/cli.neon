@@ -10,3 +10,7 @@ console:
 # to the app's internal address (compose: MERCURE_URL), while subscribers keep the public one
 mercure:
     url: %mercureUrl%
+    jwt:
+        # the hub's issuer (Caddyfile), not the one derived from the internal url
+        claims:
+            iss: %mercureIssuer%

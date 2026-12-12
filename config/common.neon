@@ -127,8 +127,12 @@ messenger:
             # table created by db/migrations (dbmate), not by the transport
             dsn: 'doctrine://default?queue_name=async&auto_setup=0'
             # a demo job is not replayed from its first step: a failure is logged, not retried
+            # every key: contributte/messenger passes the missing ones as null to MultiplierRetryStrategy
             retryStrategy:
                 maxRetries: 0
+                delay: 1000
+                multiplier: 1
+                maxDelay: 0
     routing:
         App\Model\Message\RunJobDemo: [async]
 
