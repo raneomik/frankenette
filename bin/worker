@@ -1,0 +1,10 @@
+#!/bin/sh
+# Messenger consumer, started next to FrankenPHP by the image's CMD: in the same container, it publishes the job
+# steps to that container's Mercure hub (MERCURE_URL; a hub of another container would not reach these subscribers).
+# Started again whenever it stops: time or memory limit, crash, hub not up yet.
+while :; do
+    # shellcheck disable=SC2086 # PHP_CLI_OPTIONS: several -d options
+    php ${PHP_CLI_OPTIONS:-} bin/console messenger:consume async \
+        --time-limit="${WORKER_TIME_LIMIT:-3600}" --memory-limit=128M --no-interaction
+    sleep 2
+done

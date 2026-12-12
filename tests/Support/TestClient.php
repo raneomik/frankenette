@@ -89,7 +89,6 @@ final class TestClient
         $this->cookies[$session->getName()] = (string) $session->getId();
         $session->close();
 
-        return new TestResult($response, $exception, $html);
+        return new TestResult($response, $exception, $html, $container);
     }
-
 }

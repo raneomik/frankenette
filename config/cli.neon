@@ -1,0 +1,12 @@
+# bin/console only (Bootstrap::createConsoleContainer)
+extensions:
+    console: Contributte\Console\DI\ConsoleExtension(%consoleMode%)
+
+console:
+    name: frankenette
+    catchExceptions: false
+
+# no request and no FrankenPHP hub in the process (mercure_publish()): the consumer publishes over HTTP,
+# to the app's internal address (compose: MERCURE_URL), while subscribers keep the public one
+mercure:
+    url: %mercureUrl%

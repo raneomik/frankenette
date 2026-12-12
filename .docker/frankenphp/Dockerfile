@@ -72,7 +72,9 @@ COPY --link .docker/frankenphp/conf.d/20-app.dev.ini $PHP_INI_DIR/app.conf.d/
 
 USER app
 # dbmate also updates db/schema.sql (full schema, to commit: it shows the diff)
+# bin/worker: the Messenger consumer, in the background; restarted every minute here, to pick up code changes
 CMD ["sh", "-c", "mkdir -p var/data && dbmate up; \
+    WORKER_TIME_LIMIT=${WORKER_TIME_LIMIT:-60} bin/worker & \
     exec frankenphp run --config /etc/frankenphp/Caddyfile --watch"]
 
 
@@ -121,7 +123,8 @@ FROM base AS prod
 ENV NETTE_DEBUG=0 \
     DBMATE_NO_DUMP_SCHEMA=true \
     APP_RUNNER=frankenphp \
-    FRANKENPHP_SITE_CONFIG="worker ./www/index.php"
+    FRANKENPHP_SITE_CONFIG="worker ./www/index.php" \
+    MERCURE_URL=http://localhost/.well-known/mercure
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY --link .docker/frankenphp/conf.d/20-app.prod.ini $PHP_INI_DIR/app.conf.d/
@@ -144,6 +147,8 @@ USER app
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --start-interval=2s --retries=3 \
     CMD php -r '$ok = false !== @file_get_contents("http://localhost/health", context: stream_context_create(["http" => ["timeout" => 4], "ssl" => ["verify_peer" => false, "verify_peer_name" => false]])); $ok || print((http_get_last_response_headers()[0] ?? error_get_last()["message"] ?? "no answer") . " (the cause is in the php.tracy lines of the container logs)\n"); exit($ok ? 0 : 1);'
 
+# bin/worker: the Messenger consumer, in the background next to FrankenPHP; MERCURE_URL (ENV above) is this
+# container's hub, plain HTTP behind the proxy (SERVER_NAME=:80; compose.yml overrides it for https://localhost).
 # Migrate before start : container stops on fail, is never
 # "healthy", and docker rollout keeps previous version.
 # Without the Mercure secret the hub refuses every token, yet /health still answers: stop
@@ -151,4 +156,5 @@ HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --start-interval=2s -
 CMD ["sh", "-c", "test -n \"$MERCURE_JWT_SECRET\" || { echo 'MERCURE_JWT_SECRET is not set (app.env)' >&2; exit 1; }; \
     rm -rf var/temp/cache; \
     dbmate up || exit 1; \
+    bin/worker & \
     exec frankenphp run --config /etc/frankenphp/Caddyfile"]

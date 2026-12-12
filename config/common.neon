@@ -2,10 +2,11 @@
 parameters:
 
 extensions:
-    mercure: Raneomik\NetteMercure\Bridge\DI\MercureExtension(%debugMode%)
+    mercure: Raneomik\NetteMercure\Bridge\DI\MercureExtension
     pwa: Raneomik\NettePWA\Bridge\DI\PWAExtension
     translation: Contributte\Translation\DI\TranslationExtension
-    rateLimiter: Raneomik\NetteRateLimiter\Bridge\DI\RateLimiterExtension(%debugMode%)
+    rateLimiter: Raneomik\NetteRateLimiter\Bridge\DI\RateLimiterExtension
+    messenger: Contributte\Messenger\DI\MessengerExtension
    # packages of require-dev: config/dev.neon
 
 
@@ -70,6 +71,8 @@ mercure:
         key: %mercureJwtSecret%
 
     autoDiscovery: true
+    # who may listen to what (Mercure subscriptions and Web Push): the demos use one random, unguessable topic per visitor
+    topics: [turbo-test-topic, 'push-demo/*', 'job-demo/*']
 
 
 # /manifest.webmanifest, /sw.js, /pwa/push/subscribe: POST on, DELETE off, PUT rotation (libs/nette-pwa)
@@ -108,6 +111,26 @@ rateLimiter:
             policy: fixed_window
             limit: 3
             interval: 30 seconds
+
+        # async job demo: each job holds the single consumer ~10 s
+        job-demo:
+            policy: fixed_window
+            limit: 2
+            interval: 30 seconds
+
+# queued by the web workers, run by the consumer: bin/console messenger:consume async (compose: worker)
+messenger:
+    transportFactory:
+        doctrine: App\Core\Messenger\SqliteTransportFactory(%dataDir%/app.db)
+    transport:
+        async:
+            # table created by db/migrations (dbmate), not by the transport
+            dsn: 'doctrine://default?queue_name=async&auto_setup=0'
+            # a demo job is not replayed from its first step: a failure is logged, not retried
+            retryStrategy:
+                maxRetries: 0
+    routing:
+        App\Model\Message\RunJobDemo: [async]
 
 assets:
     mapping:

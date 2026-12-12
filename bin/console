@@ -1,0 +1,9 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+// e.g. bin/console messenger:consume async (compose: worker)
+exit(new App\Bootstrap()->createConsoleContainer()->getByType(Contributte\Console\Application::class)->run());

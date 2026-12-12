@@ -40,11 +40,11 @@
             <div class="tab-content relative bg-base-100 border-base-300">
                 {include copyButton, target: 'turbo-php-snippet'}
                 <x-code data-lang="php" id="turbo-php-snippet" n:syntax="off">
-                    use Raneomik\NetteMercure\BroadcasterInterface;
+                    use Raneomik\NetteMercure\Broadcaster;
                     use Raneomik\NetteMercure\Core\Publish\Latte\TurboStreamAction;
 
                     #[Inject]
-                    public BroadcasterInterface $broadcaster;
+                    public Broadcaster $broadcaster;
 
                     public function someAction(): void
                     {
@@ -52,10 +52,10 @@
                             topics: ['turbo-test-topic'],
                             data: 'home.helloTurbo',
                             options: [
-                                'template' => 'test.stream.latte',
                                 'target' => 'toast-container',
                                 'action' => TurboStreamAction::Append,
                             ],
+                            template: 'test.stream.latte',
                         );
                     }
                 </x-code>
@@ -65,8 +65,6 @@
             <div class="tab-content relative bg-base-100 border-base-300">
                 {include copyButton, target: 'stream-snippet'}
                 <x-code data-lang="latte" id="stream-snippet" n:syntax="off">
-                    {contentType $contentType ?? 'text/html'}
-
                     {block append}
                         &lt;turbo-stream action="append" target="{$target ?? 'stream-container'}">
                             &lt;template>

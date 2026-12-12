@@ -28,7 +28,10 @@
         dropdown,
         menu,
         tab,
-        rootcolor, /* page background and text color from the theme (base-100 / base-content) */
+        modal,
+        radialprogress,
+        mockup,
+        rootcolor,
 ;
     themes: light --default, night --prefersdark;
 }

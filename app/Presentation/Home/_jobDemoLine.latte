@@ -1,0 +1,9 @@
+{* a line of the job demo console (daisyUI mockup-code): rendered by the page and by the consumer's streams;
+   data-job-end on the last one (finished or failed): x-job-demo stops offering to follow the job *}
+{var $prefix = ['success' => '✓', 'warning' => '!', 'error' => '✗'][$level] ?? '$'}
+
+<pre data-prefix="{$prefix}"
+    n:attr="data-job-end: ($ended ?? false) ? '' : null"
+    n:class="$level === 'success' ? text-success, $level === 'warning' ? text-warning, $level === 'error' ? text-error">
+    <code>{_$line, $params}</code>
+</pre>

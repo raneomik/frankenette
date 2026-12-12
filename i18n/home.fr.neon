@@ -27,3 +27,20 @@ pushSendLater: "⏳ Dans 5 s (changez d'onglet d'ici là)"
 pushHint: "Envoyée par le serveur via le service push de votre navigateur, affichée même avec cette page au premier plan\u202F; avec le délai, passez l'onglet ou l'appli en arrière-plan."
 pushTitle: frankenette
 pushBody: "Bonjour de la part de nette-pwa\u202F! Elle est passée par Web Push, pas par la page."
+jobDemo:
+    title: Tâche asynchrone
+    run: "⚙️ Lancer une tâche en arrière-plan"
+    follow: "👀 Suivre la tâche en cours"
+    intro: "Mise en file avec Symfony Messenger (transport Doctrine sur SQLite), exécutée par un consommateur à part : chaque étape revient sur cette page par Mercure."
+    hint: La tâche continue même si vous fermez cette fenêtre.
+    close: Fermer
+    waiting: "En file, en attente d’un worker…"
+    picked: "Message pris en charge par le worker (pid %pid%)"
+    fetching: "Récupération de %count% sources de données"
+    slow: "La source %n% tarde à répondre, nouvelle tentative…"
+    fetched: "Source %n%/%count% récupérée en %ms% ms"
+    resizing: "Redimensionnement de %count% images"
+    resized: "image-%n%.webp (%kb% ko)"
+    report: Génération du rapport
+    done: "Terminé en %seconds% s"
+    failed: "La tâche a échoué (détails dans les logs du worker)"

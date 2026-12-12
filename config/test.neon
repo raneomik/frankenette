@@ -8,3 +8,9 @@ assets:
         default:
             type: file
 
+
+# no consumer in tests: queued messages stay in memory
+messenger:
+    transport:
+        async:
+            dsn: 'in-memory://'

@@ -17,6 +17,10 @@ services:
                     file ./www/index.php
                 }
             SERVER_NAME: localhost
+            # bin/worker (Messenger consumer, next to FrankenPHP): publishes to this container's hub over HTTP,
+            # TLS by Caddy's internal CA (no FrankenPHP hub in a CLI process)
+            MERCURE_URL: https://localhost/.well-known/mercure
+            PHP_CLI_OPTIONS: -d curl.cainfo=/data/caddy/pki/authorities/local/root.crt -d openssl.cafile=/data/caddy/pki/authorities/local/root.crt
             XDEBUG_MODE: "off"
             MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
             VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}

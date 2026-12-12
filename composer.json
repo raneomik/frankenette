@@ -30,7 +30,12 @@
     "raneomik/nette-pwa": "dev-main",
     "contributte/translation": "^2.0",
     "raneomik/nette-rate-limiter": "dev-main",
-    "raneomik/nette-frankenphp-runtime": "dev-main"
+    "raneomik/nette-frankenphp-runtime": "dev-main",
+    "contributte/messenger": "^0.4.0@dev",
+    "symfony/doctrine-messenger": "^8.0",
+    "doctrine/dbal": "^4.4",
+    "contributte/console": "^0.12.0@dev",
+    "raneomik/nette-realtime-contracts": "^0.2"
   },
   "require-dev": {
     "nette/tester": "^2.5",

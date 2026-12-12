@@ -7,6 +7,7 @@ namespace Tests\Support;
 use Nette\Application\Response;
 use Nette\Application\Responses\JsonResponse;
 use Nette\Application\Responses\RedirectResponse;
+use Nette\DI\Container;
 
 final readonly class TestResult
 {
@@ -14,6 +15,7 @@ final readonly class TestResult
         public ?Response $response,
         public ?\Throwable $exception,
         private string $html = '',
+        public ?Container $container = null, // the request's own: what it left in services (queued messages...)
     ) {
     }
 

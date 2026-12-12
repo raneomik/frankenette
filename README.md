@@ -12,6 +12,11 @@ The home page holds live demos: toasts broadcast to every visitor, as plain Merc
 - **One entry point, two runners**: FrankenPHP worker mode, or the plain Nette request cycle
   on the PHP built-in server (based on `APP_RUNNER` env var, provided only by compose.yml file).
 - **Mercure**: broadcasting from presenters, per-topic subscriber JWTs, a TypeScript Turbo Streams client built with Vite.
+- **Async jobs**: [Symfony Messenger](https://symfony.com/doc/current/messenger.html) through
+  [contributte/messenger](https://github.com/contributte/messenger), Doctrine transport on the SQLite file, consumed by
+  `bin/worker` (`bin/console messenger:consume async`, in the background of the app container: it publishes to that
+  container's hub); the home page demo shows a job's steps live
+  (radial progress and console in a modal), published by the consumer to the hub over HTTP.
 - **SQLite** shared by all worker threads (a file in WAL mode: `:memory:` would give each thread its own empty database),
   migrations with [dbmate](https://github.com/amacneil/dbmate).
 - **Dev**: hot reload, Xdebug.
