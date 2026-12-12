@@ -211,6 +211,12 @@ Forgotten, it is harmless: the new container does not start and the previous one
 - The Mercure hub is built into FrankenPHP: on each deployment, SSE connections
   reconnect, and during the few seconds of switchover both instances each have
   their own hub. A separate hub (`dunglas/mercure`) removes this issue.
+- The Messenger consumer (`bin/worker`) is started by the image's CMD, next to FrankenPHP: nothing to add
+  in this compose. It publishes to its own container's hub (`MERCURE_URL=http://localhost/...` in the image);
+  the `MERCURE_URL` / `PHP_CLI_OPTIONS` of the root `compose.yml` are only for the local `https://localhost`.
+  The healthcheck does not probe it (its loop restarts it); during a rollout a job may be consumed by
+  the old instance and published to its hub, and `docker stop` kills a running job (redelivered after
+  Messenger's `redeliver_timeout`).
 
 ## SQLite database
 

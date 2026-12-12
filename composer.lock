@@ -3000,12 +3000,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/nette-frankenphp-runtime.git",
-                "reference": "05c43c75948e6b5d8f7e3a89d0dc0faed6c1d8ef"
+                "reference": "b071e1fd2be79db942f2d1be1a729c8ae44fbad4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/nette-frankenphp-runtime/zipball/05c43c75948e6b5d8f7e3a89d0dc0faed6c1d8ef",
-                "reference": "05c43c75948e6b5d8f7e3a89d0dc0faed6c1d8ef",
+                "url": "https://api.github.com/repos/raneomik/nette-frankenphp-runtime/zipball/b071e1fd2be79db942f2d1be1a729c8ae44fbad4",
+                "reference": "b071e1fd2be79db942f2d1be1a729c8ae44fbad4",
                 "shasum": ""
             },
             "require": {
@@ -3043,8 +3043,8 @@
                 "issues": "https://github.com/raneomik/nette-frankenphp-runtime/issues",
                 "source": "https://github.com/raneomik/nette-frankenphp-runtime/tree/main"
             },
-            "time": "2026-12-06T19:54:33+00:00",
-            "published-time": "2026-12-07T20:20:45+00:00"
+            "time": "2026-12-12T12:31:57+00:00",
+            "published-time": "2026-12-12T12:32:23+00:00"
         },
         {
             "name": "raneomik/nette-mercure",
@@ -3052,12 +3052,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/nette-mercure.git",
-                "reference": "5de3b919febf2dcd79908907565403f009d76b77"
+                "reference": "0980b9871013309d05994f3466bb3f530782277f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/nette-mercure/zipball/5de3b919febf2dcd79908907565403f009d76b77",
-                "reference": "5de3b919febf2dcd79908907565403f009d76b77",
+                "url": "https://api.github.com/repos/raneomik/nette-mercure/zipball/0980b9871013309d05994f3466bb3f530782277f",
+                "reference": "0980b9871013309d05994f3466bb3f530782277f",
                 "shasum": ""
             },
             "require": {
@@ -3134,8 +3134,8 @@
                 "issues": "https://github.com/raneomik/nette-mercure/issues",
                 "source": "https://github.com/raneomik/nette-mercure/tree/main"
             },
-            "time": "2026-12-12T02:11:55+00:00",
-            "published-time": "2026-12-12T02:12:04+00:00"
+            "time": "2026-12-12T12:31:59+00:00",
+            "published-time": "2026-12-12T12:32:30+00:00"
         },
         {
             "name": "raneomik/nette-pwa",
@@ -3143,12 +3143,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/nette-pwa.git",
-                "reference": "54feabcd4bc1c969c46b5653178dbb2779d2ab8b"
+                "reference": "c18fe98e34fc1b42c68ef79a674e2d76d9ea47f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/nette-pwa/zipball/54feabcd4bc1c969c46b5653178dbb2779d2ab8b",
-                "reference": "54feabcd4bc1c969c46b5653178dbb2779d2ab8b",
+                "url": "https://api.github.com/repos/raneomik/nette-pwa/zipball/c18fe98e34fc1b42c68ef79a674e2d76d9ea47f5",
+                "reference": "c18fe98e34fc1b42c68ef79a674e2d76d9ea47f5",
                 "shasum": ""
             },
             "require": {
@@ -3224,8 +3224,8 @@
                 "issues": "https://github.com/raneomik/nette-pwa/issues",
                 "source": "https://github.com/raneomik/nette-pwa/tree/main"
             },
-            "time": "2026-12-12T02:10:08+00:00",
-            "published-time": "2026-12-12T02:11:17+00:00"
+            "time": "2026-12-12T12:32:00+00:00",
+            "published-time": "2026-12-12T12:32:33+00:00"
         },
         {
             "name": "raneomik/nette-rate-limiter",
@@ -3233,12 +3233,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/nette-rate-limiter.git",
-                "reference": "1c59ad732bf8d4d4872e820845cffc574cd5721e"
+                "reference": "62540e09eaf652575ee55d1aa4fbea6a94e5438c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/nette-rate-limiter/zipball/1c59ad732bf8d4d4872e820845cffc574cd5721e",
-                "reference": "1c59ad732bf8d4d4872e820845cffc574cd5721e",
+                "url": "https://api.github.com/repos/raneomik/nette-rate-limiter/zipball/62540e09eaf652575ee55d1aa4fbea6a94e5438c",
+                "reference": "62540e09eaf652575ee55d1aa4fbea6a94e5438c",
                 "shasum": ""
             },
             "require": {
@@ -3309,8 +3309,8 @@
                 "issues": "https://github.com/raneomik/nette-rate-limiter/issues",
                 "source": "https://github.com/raneomik/nette-rate-limiter/tree/main"
             },
-            "time": "2026-12-12T01:15:28+00:00",
-            "published-time": "2026-12-12T01:15:41+00:00"
+            "time": "2026-12-12T12:31:58+00:00",
+            "published-time": "2026-12-12T12:32:28+00:00"
         },
         {
             "name": "raneomik/nette-realtime-contracts",
@@ -3443,12 +3443,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/pki-framework.git",
-                "reference": "0cd34b635032f46fd067b28656aad45575f02e46"
+                "reference": "69efe4c54e54eda43cac55294c07fd7e313395ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/0cd34b635032f46fd067b28656aad45575f02e46",
-                "reference": "0cd34b635032f46fd067b28656aad45575f02e46",
+                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/69efe4c54e54eda43cac55294c07fd7e313395ec",
+                "reference": "69efe4c54e54eda43cac55294c07fd7e313395ec",
                 "shasum": ""
             },
             "require": {
@@ -3535,8 +3535,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-07T14:58:10+00:00",
-            "published-time": "2026-12-07T14:58:15+00:00"
+            "time": "2026-12-12T08:54:42+00:00",
+            "published-time": "2026-12-12T08:54:47+00:00"
         },
         {
             "name": "symfony/clock",
@@ -6134,12 +6134,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-library.git",
-                "reference": "17f967bb335d841dd735b928db5ecaeaef22703f"
+                "reference": "0f88ffe177ff3cc820f211deb8552646726af162"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/17f967bb335d841dd735b928db5ecaeaef22703f",
-                "reference": "17f967bb335d841dd735b928db5ecaeaef22703f",
+                "url": "https://api.github.com/repos/web-token/jwt-library/zipball/0f88ffe177ff3cc820f211deb8552646726af162",
+                "reference": "0f88ffe177ff3cc820f211deb8552646726af162",
                 "shasum": ""
             },
             "require": {
@@ -6217,8 +6217,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-07T10:55:24+00:00",
-            "published-time": "2026-12-07T13:03:29+00:00"
+            "time": "2026-12-12T08:53:10+00:00",
+            "published-time": "2026-12-12T08:53:29+00:00"
         },
         {
             "name": "web-token/jwt-rsa15",
@@ -6226,12 +6226,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-rsa15.git",
-                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644"
+                "reference": "f931f914fba6d4ee67833d66014ebf6099ee5ef0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/a5b6ab912f9d9d775a09612e504a9d97c98bb644",
-                "reference": "a5b6ab912f9d9d775a09612e504a9d97c98bb644",
+                "url": "https://api.github.com/repos/web-token/jwt-rsa15/zipball/f931f914fba6d4ee67833d66014ebf6099ee5ef0",
+                "reference": "f931f914fba6d4ee67833d66014ebf6099ee5ef0",
                 "shasum": ""
             },
             "require": {
@@ -6279,10 +6279,10 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-rsa15/tree/4.3.0"
+                "source": "https://github.com/web-token/jwt-rsa15/tree/4.4.x"
             },
-            "time": "2026-08-29T19:33:34+00:00",
-            "published-time": "2026-12-04T08:50:22+00:00"
+            "time": "2026-12-07T10:25:22+00:00",
+            "published-time": "2026-12-12T08:53:30+00:00"
         },
         {
             "name": "web-token/jwt-unsecured",
@@ -6290,12 +6290,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/web-token/jwt-unsecured.git",
-                "reference": "0e092afc284993f80d57f7645385c212bb04f929"
+                "reference": "6880bad926636fde68e4ec049d52c80260f10a16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/0e092afc284993f80d57f7645385c212bb04f929",
-                "reference": "0e092afc284993f80d57f7645385c212bb04f929",
+                "url": "https://api.github.com/repos/web-token/jwt-unsecured/zipball/6880bad926636fde68e4ec049d52c80260f10a16",
+                "reference": "6880bad926636fde68e4ec049d52c80260f10a16",
                 "shasum": ""
             },
             "require": {
@@ -6343,10 +6343,10 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/web-token/jwt-unsecured/tree/4.3.0"
+                "source": "https://github.com/web-token/jwt-unsecured/tree/4.4.x"
             },
-            "time": "2026-11-08T12:30:03+00:00",
-            "published-time": "2026-12-04T08:50:21+00:00"
+            "time": "2026-12-07T10:25:22+00:00",
+            "published-time": "2026-12-12T08:53:30+00:00"
         }
     ],
     "packages-dev": [
@@ -6431,8 +6431,8 @@
             "version": "2.4.x-dev",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/d08789989ee59500fa94f1ec16c8bc8c01ceccf1",
-                "reference": "d08789989ee59500fa94f1ec16c8bc8c01ceccf1",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/e745aef6a61e827ac698b3879258785752415e0f",
+                "reference": "e745aef6a61e827ac698b3879258785752415e0f",
                 "shasum": ""
             },
             "require": {
@@ -6489,8 +6489,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-11T18:41:27+00:00",
-            "published-time": "2026-12-11T18:42:54+00:00"
+            "time": "2026-12-12T09:01:10+00:00",
+            "published-time": "2026-12-12T09:02:58+00:00"
         },
         {
             "name": "phpstan/phpstan-nette",
@@ -6563,12 +6563,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/raneomik/tracy-dark-mode.git",
-                "reference": "d6aea74a54de4f23a5f0020154bf2c9c1ad484ff"
+                "reference": "5eb7a2638d0868919a77b66bcd3b35ee40220c1c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/raneomik/tracy-dark-mode/zipball/d6aea74a54de4f23a5f0020154bf2c9c1ad484ff",
-                "reference": "d6aea74a54de4f23a5f0020154bf2c9c1ad484ff",
+                "url": "https://api.github.com/repos/raneomik/tracy-dark-mode/zipball/5eb7a2638d0868919a77b66bcd3b35ee40220c1c",
+                "reference": "5eb7a2638d0868919a77b66bcd3b35ee40220c1c",
                 "shasum": ""
             },
             "require": {
@@ -6579,7 +6579,7 @@
                 "nette/di": "<3.2"
             },
             "require-dev": {
-                "nette/di": "^3.2",
+                "nette/di": "^3.3@RC",
                 "phpstan/phpstan-nette": "^2.0@stable",
                 "rector/rector": "dev-main",
                 "symplify/easy-coding-standard": "dev-main"
@@ -6619,8 +6619,8 @@
                 "issues": "https://github.com/raneomik/tracy-dark-mode/issues",
                 "source": "https://github.com/raneomik/tracy-dark-mode/tree/main"
             },
-            "time": "2026-12-06T19:57:57+00:00",
-            "published-time": "2026-12-06T19:58:05+00:00"
+            "time": "2026-12-12T11:45:52+00:00",
+            "published-time": "2026-12-12T11:46:42+00:00"
         },
         {
             "name": "rector/rector",
@@ -6628,12 +6628,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/rectorphp/rector.git",
-                "reference": "b226fe23cd0c77c465a8132189116c910c8ef506"
+                "reference": "116c044ca6b65d97e0f594d8f4e9aeb840fcbaae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rectorphp/rector/zipball/b226fe23cd0c77c465a8132189116c910c8ef506",
-                "reference": "b226fe23cd0c77c465a8132189116c910c8ef506",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/116c044ca6b65d97e0f594d8f4e9aeb840fcbaae",
+                "reference": "116c044ca6b65d97e0f594d8f4e9aeb840fcbaae",
                 "shasum": ""
             },
             "require": {
@@ -6680,8 +6680,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-11T22:23:20+00:00",
-            "published-time": "2026-12-11T22:23:26+00:00"
+            "time": "2026-12-12T10:36:20+00:00",
+            "published-time": "2026-12-12T10:36:26+00:00"
         },
         {
             "name": "symplify/easy-coding-standard",
