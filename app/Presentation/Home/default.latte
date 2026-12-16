@@ -145,7 +145,7 @@
                     </a>
                     {* while a job runs (this page launched it, or it was running at load): reopens the modal as it is *}
                     <span id="job-demo-follow" n:attr="data-refetch-on-connect: $jobDemo ? '' : null">
-                        <button type="button" n:class="btn, btn-dash, ! $jobDemo ? hidden" data-job-demo-follow>
+                        <button type="button" n:class="'btn btn-dash', ! $jobDemo ? 'hidden'" data-job-demo-follow>
                             {_'home.jobDemo.follow'}
                         </button>
                     </span>
