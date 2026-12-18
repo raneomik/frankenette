@@ -10,7 +10,7 @@ use Nette\Application\Application;
 use Nette\Bootstrap\Configurator;
 use Nette\DI\Container;
 use Nette\Utils\FileSystem;
-use Raneomik\NetteFrankenphp\ApplicationBootstrap;
+use Raneomik\NetteFrankenPhp\ApplicationBootstrap;
 use Tracy;
 
 final readonly class Bootstrap implements ApplicationBootstrap
