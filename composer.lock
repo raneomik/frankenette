@@ -64,8 +64,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-12T10:28:18+00:00",
-            "published-time": "2026-09-12T12:23:30+00:00"
+            "time": "2026-09-12T10:28:18+00:00"
         },
         {
             "name": "contributte/console",
@@ -137,8 +136,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-05-22T19:58:18+00:00",
-            "published-time": "2026-05-22T19:58:23+00:00"
+            "time": "2026-05-22T19:58:18+00:00"
         },
         {
             "name": "contributte/messenger",
@@ -227,8 +225,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T07:04:21+00:00",
-            "published-time": "2026-11-19T07:04:25+00:00"
+            "time": "2026-11-19T07:04:21+00:00"
         },
         {
             "name": "contributte/translation",
@@ -315,8 +312,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-28T14:11:50+00:00",
-            "published-time": "2026-10-28T14:11:55+00:00"
+            "time": "2026-10-28T14:11:50+00:00"
         },
         {
             "name": "doctrine/dbal",
@@ -423,8 +419,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-13T23:48:53+00:00",
-            "published-time": "2026-12-13T23:48:58+00:00"
+            "time": "2026-12-13T23:48:53+00:00"
         },
         {
             "name": "doctrine/deprecations",
@@ -473,8 +468,7 @@
                 "issues": "https://github.com/doctrine/deprecations/issues",
                 "source": "https://github.com/doctrine/deprecations/tree/1.2.x"
             },
-            "time": "2026-11-15T13:25:00+00:00",
-            "published-time": "2026-11-15T13:25:06+00:00"
+            "time": "2026-11-15T13:25:00+00:00"
         },
         {
             "name": "doctrine/event-manager",
@@ -566,8 +560,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T10:48:35+00:00",
-            "published-time": "2026-11-27T10:48:40+00:00"
+            "time": "2026-11-27T10:48:35+00:00"
         },
         {
             "name": "doctrine/persistence",
@@ -661,8 +654,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-08T12:05:48+00:00",
-            "published-time": "2026-11-08T12:05:53+00:00"
+            "time": "2026-11-08T12:05:48+00:00"
         },
         {
             "name": "latte/latte",
@@ -751,8 +743,7 @@
                 "issues": "https://github.com/nette/latte/issues",
                 "source": "https://github.com/nette/latte/tree/master"
             },
-            "time": "2026-12-02T15:41:26+00:00",
-            "published-time": "2026-12-02T15:41:53+00:00"
+            "time": "2026-12-02T15:41:26+00:00"
         },
         {
             "name": "lcobucci/jwt",
@@ -825,8 +816,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-19T21:02:34+00:00",
-            "published-time": "2026-11-19T21:08:19+00:00"
+            "time": "2026-11-19T21:02:34+00:00"
         },
         {
             "name": "minishlink/web-push",
@@ -904,8 +894,7 @@
                 "issues": "https://github.com/web-push-libs/web-push-php/issues",
                 "source": "https://github.com/web-push-libs/web-push-php/tree/v11.0.1"
             },
-            "time": "2026-12-05T16:09:05+00:00",
-            "published-time": "2026-12-05T16:12:17+00:00"
+            "time": "2026-12-05T16:09:05+00:00"
         },
         {
             "name": "nette/application",
@@ -996,8 +985,7 @@
                 "issues": "https://github.com/nette/application/issues",
                 "source": "https://github.com/nette/application/tree/v3.3"
             },
-            "time": "2026-12-03T04:26:31+00:00",
-            "published-time": "2026-12-03T04:30:04+00:00"
+            "time": "2026-12-03T04:26:31+00:00"
         },
         {
             "name": "nette/assets",
@@ -1072,8 +1060,7 @@
                 "issues": "https://github.com/nette/assets/issues",
                 "source": "https://github.com/nette/assets/tree/v1.0.8"
             },
-            "time": "2026-10-27T01:16:34+00:00",
-            "published-time": "2026-10-27T01:17:08+00:00"
+            "time": "2026-10-27T01:16:34+00:00"
         },
         {
             "name": "nette/bootstrap",
@@ -1163,8 +1150,7 @@
                 "issues": "https://github.com/nette/bootstrap/issues",
                 "source": "https://github.com/nette/bootstrap/tree/v3.3.2-RC1"
             },
-            "time": "2026-12-03T04:58:40+00:00",
-            "published-time": "2026-12-03T05:01:37+00:00"
+            "time": "2026-12-03T04:58:40+00:00"
         },
         {
             "name": "nette/caching",
@@ -1246,8 +1232,7 @@
                 "issues": "https://github.com/nette/caching/issues",
                 "source": "https://github.com/nette/caching/tree/master"
             },
-            "time": "2026-11-06T16:35:12+00:00",
-            "published-time": "2026-11-06T16:59:01+00:00"
+            "time": "2026-11-06T16:35:12+00:00"
         },
         {
             "name": "nette/component-model",
@@ -1313,8 +1298,7 @@
                 "issues": "https://github.com/nette/component-model/issues",
                 "source": "https://github.com/nette/component-model/tree/master"
             },
-            "time": "2026-11-05T02:17:18+00:00",
-            "published-time": "2026-11-06T00:25:04+00:00"
+            "time": "2026-11-05T02:17:18+00:00"
         },
         {
             "name": "nette/database",
@@ -1396,8 +1380,7 @@
                 "issues": "https://github.com/nette/database/issues",
                 "source": "https://github.com/nette/database/tree/v3.3"
             },
-            "time": "2026-12-03T07:08:54+00:00",
-            "published-time": "2026-12-03T07:14:46+00:00"
+            "time": "2026-12-03T07:08:54+00:00"
         },
         {
             "name": "nette/di",
@@ -1473,8 +1456,7 @@
                 "issues": "https://github.com/nette/di/issues",
                 "source": "https://github.com/nette/di/tree/v3.3.0-RC1"
             },
-            "time": "2026-12-03T05:18:53+00:00",
-            "published-time": "2026-12-03T05:22:15+00:00"
+            "time": "2026-12-03T05:18:53+00:00"
         },
         {
             "name": "nette/forms",
@@ -1552,8 +1534,7 @@
                 "issues": "https://github.com/nette/forms/issues",
                 "source": "https://github.com/nette/forms/tree/v3.3"
             },
-            "time": "2026-12-03T03:41:39+00:00",
-            "published-time": "2026-12-03T03:43:07+00:00"
+            "time": "2026-12-03T03:41:39+00:00"
         },
         {
             "name": "nette/http",
@@ -1635,8 +1616,7 @@
                 "issues": "https://github.com/nette/http/issues",
                 "source": "https://github.com/nette/http/tree/v3.4"
             },
-            "time": "2026-12-16T17:16:18+00:00",
-            "published-time": "2026-12-16T17:34:11+00:00"
+            "time": "2026-12-16T17:16:18+00:00"
         },
         {
             "name": "nette/mail",
@@ -1716,8 +1696,7 @@
                 "issues": "https://github.com/nette/mail/issues",
                 "source": "https://github.com/nette/mail/tree/master"
             },
-            "time": "2026-12-16T18:11:31+00:00",
-            "published-time": "2026-12-16T18:12:51+00:00"
+            "time": "2026-12-16T18:11:31+00:00"
         },
         {
             "name": "nette/neon",
@@ -1790,8 +1769,7 @@
                 "issues": "https://github.com/nette/neon/issues",
                 "source": "https://github.com/nette/neon/tree/master"
             },
-            "time": "2026-11-06T01:23:16+00:00",
-            "published-time": "2026-11-06T01:28:01+00:00"
+            "time": "2026-11-06T01:23:16+00:00"
         },
         {
             "name": "nette/php-generator",
@@ -1862,8 +1840,7 @@
                 "issues": "https://github.com/nette/php-generator/issues",
                 "source": "https://github.com/nette/php-generator/tree/v4.2"
             },
-            "time": "2026-12-16T17:54:10+00:00",
-            "published-time": "2026-12-16T17:58:04+00:00"
+            "time": "2026-12-16T17:54:10+00:00"
         },
         {
             "name": "nette/robot-loader",
@@ -1931,8 +1908,7 @@
                 "issues": "https://github.com/nette/robot-loader/issues",
                 "source": "https://github.com/nette/robot-loader/tree/master"
             },
-            "time": "2026-11-05T02:17:20+00:00",
-            "published-time": "2026-11-06T01:46:19+00:00"
+            "time": "2026-11-05T02:17:20+00:00"
         },
         {
             "name": "nette/routing",
@@ -2001,8 +1977,7 @@
                 "issues": "https://github.com/nette/routing/issues",
                 "source": "https://github.com/nette/routing/tree/v3.2"
             },
-            "time": "2026-10-26T22:01:08+00:00",
-            "published-time": "2026-11-02T01:38:24+00:00"
+            "time": "2026-10-26T22:01:08+00:00"
         },
         {
             "name": "nette/schema",
@@ -2069,8 +2044,7 @@
                 "issues": "https://github.com/nette/schema/issues",
                 "source": "https://github.com/nette/schema/tree/v1.4"
             },
-            "time": "2026-11-06T01:51:20+00:00",
-            "published-time": "2026-11-06T01:51:35+00:00"
+            "time": "2026-11-06T01:51:20+00:00"
         },
         {
             "name": "nette/security",
@@ -2148,8 +2122,7 @@
                 "issues": "https://github.com/nette/security/issues",
                 "source": "https://github.com/nette/security/tree/v3.2"
             },
-            "time": "2026-11-19T01:46:28+00:00",
-            "published-time": "2026-11-19T01:48:28+00:00"
+            "time": "2026-11-19T01:46:28+00:00"
         },
         {
             "name": "nette/utils",
@@ -2234,8 +2207,7 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/master"
             },
-            "time": "2026-11-06T01:55:26+00:00",
-            "published-time": "2026-11-06T01:55:35+00:00"
+            "time": "2026-11-06T01:55:26+00:00"
         },
         {
             "name": "nyholm/psr7",
@@ -2314,8 +2286,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T08:19:16+00:00",
-            "published-time": "2026-11-26T08:19:21+00:00"
+            "time": "2026-11-26T08:19:16+00:00"
         },
         {
             "name": "php-http/discovery",
@@ -2392,8 +2363,7 @@
                 "issues": "https://github.com/php-http/discovery/issues",
                 "source": "https://github.com/php-http/discovery/tree/1.x"
             },
-            "time": "2026-11-30T16:57:25+00:00",
-            "published-time": "2026-11-30T16:57:30+00:00"
+            "time": "2026-11-30T16:57:25+00:00"
         },
         {
             "name": "php-http/httplug",
@@ -2450,8 +2420,7 @@
                 "issues": "https://github.com/php-http/httplug/issues",
                 "source": "https://github.com/php-http/httplug/tree/2.x"
             },
-            "time": "2026-11-22T10:32:35+00:00",
-            "published-time": "2026-11-22T10:32:40+00:00"
+            "time": "2026-11-22T10:32:35+00:00"
         },
         {
             "name": "php-http/promise",
@@ -2504,8 +2473,7 @@
                 "issues": "https://github.com/php-http/promise/issues",
                 "source": "https://github.com/php-http/promise/tree/1.x"
             },
-            "time": "2026-12-12T14:53:30+00:00",
-            "published-time": "2026-12-12T14:53:35+00:00"
+            "time": "2026-12-12T14:53:30+00:00"
         },
         {
             "name": "psr/cache",
@@ -2558,8 +2526,7 @@
             "support": {
                 "source": "https://github.com/php-fig/cache"
             },
-            "time": "2025-04-11T19:21:12+00:00",
-            "published-time": "2025-09-11T20:18:37+00:00"
+            "time": "2025-04-11T19:21:12+00:00"
         },
         {
             "name": "psr/clock",
@@ -2607,8 +2574,7 @@
                 "issues": "https://github.com/php-fig/clock/issues",
                 "source": "https://github.com/php-fig/clock/tree/1.0.0"
             },
-            "time": "2022-11-25T14:36:26+00:00",
-            "published-time": "2022-11-25T14:59:22+00:00"
+            "time": "2022-11-25T14:36:26+00:00"
         },
         {
             "name": "psr/container",
@@ -2662,8 +2628,7 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container"
             },
-            "time": "2023-09-22T11:11:30+00:00",
-            "published-time": "2025-08-22T15:26:08+00:00"
+            "time": "2023-09-22T11:11:30+00:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -2716,8 +2681,7 @@
             "support": {
                 "source": "https://github.com/php-fig/event-dispatcher"
             },
-            "time": "2024-03-17T21:29:03+00:00",
-            "published-time": "2025-08-17T11:02:35+00:00"
+            "time": "2024-03-17T21:29:03+00:00"
         },
         {
             "name": "psr/http-client",
@@ -2770,8 +2734,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-client"
             },
-            "time": "2023-09-23T14:17:50+00:00",
-            "published-time": "2025-08-23T18:20:50+00:00"
+            "time": "2023-09-23T14:17:50+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -2826,8 +2789,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-factory"
             },
-            "time": "2024-04-15T12:06:14+00:00",
-            "published-time": "2024-05-10T07:32:19+00:00"
+            "time": "2024-04-15T12:06:14+00:00"
         },
         {
             "name": "psr/http-message",
@@ -2881,8 +2843,7 @@
             "support": {
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
-            "time": "2023-04-04T09:54:51+00:00",
-            "published-time": "2025-09-05T09:08:45+00:00"
+            "time": "2023-04-04T09:54:51+00:00"
         },
         {
             "name": "psr/link",
@@ -2939,8 +2900,7 @@
             "support": {
                 "source": "https://github.com/php-fig/link/tree/master"
             },
-            "time": "2022-06-21T13:38:53+00:00",
-            "published-time": "2025-08-21T20:04:50+00:00"
+            "time": "2022-06-21T13:38:53+00:00"
         },
         {
             "name": "psr/log",
@@ -2991,8 +2951,7 @@
             "support": {
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
-            "time": "2024-09-11T13:17:53+00:00",
-            "published-time": "2025-09-13T12:36:31+00:00"
+            "time": "2024-09-11T13:17:53+00:00"
         },
         {
             "name": "raneomik/nette-frankenphp-runtime",
@@ -3045,8 +3004,7 @@
                 "issues": "https://github.com/raneomik/nette-frankenphp-runtime/issues",
                 "source": "https://github.com/raneomik/nette-frankenphp-runtime/tree/main"
             },
-            "time": "2026-12-18T22:41:40+00:00",
-            "published-time": "2026-12-18T22:41:52+00:00"
+            "time": "2026-12-18T22:41:40+00:00"
         },
         {
             "name": "raneomik/nette-mercure",
@@ -3137,8 +3095,7 @@
                 "issues": "https://github.com/raneomik/nette-mercure/issues",
                 "source": "https://github.com/raneomik/nette-mercure/tree/main"
             },
-            "time": "2026-12-18T20:56:06+00:00",
-            "published-time": "2026-12-18T20:56:19+00:00"
+            "time": "2026-12-18T20:56:06+00:00"
         },
         {
             "name": "raneomik/nette-pwa",
@@ -3229,8 +3186,7 @@
                 "issues": "https://github.com/raneomik/nette-pwa/issues",
                 "source": "https://github.com/raneomik/nette-pwa/tree/main"
             },
-            "time": "2026-12-18T21:23:55+00:00",
-            "published-time": "2026-12-18T21:24:07+00:00"
+            "time": "2026-12-18T21:23:55+00:00"
         },
         {
             "name": "raneomik/nette-rate-limiter",
@@ -3315,8 +3271,7 @@
                 "issues": "https://github.com/raneomik/nette-rate-limiter/issues",
                 "source": "https://github.com/raneomik/nette-rate-limiter/tree/main"
             },
-            "time": "2026-12-18T22:15:00+00:00",
-            "published-time": "2026-12-18T22:15:05+00:00"
+            "time": "2026-12-18T22:15:00+00:00"
         },
         {
             "name": "raneomik/nette-realtime-contracts",
@@ -3373,8 +3328,7 @@
                 "issues": "https://github.com/raneomik/nette-realtime-contracts/issues",
                 "source": "https://github.com/raneomik/nette-realtime-contracts/tree/v0.2.0"
             },
-            "time": "2026-12-12T01:55:34+00:00",
-            "published-time": "2026-12-12T01:57:04+00:00"
+            "time": "2026-12-12T01:55:34+00:00"
         },
         {
             "name": "spomky-labs/base64url",
@@ -3440,8 +3394,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2020-11-03T09:10:25+00:00",
-            "published-time": "2025-08-29T01:15:53+00:00"
+            "time": "2020-11-03T09:10:25+00:00"
         },
         {
             "name": "spomky-labs/pki-framework",
@@ -3541,8 +3494,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-12T08:54:42+00:00",
-            "published-time": "2026-12-12T08:54:47+00:00"
+            "time": "2026-12-12T08:54:42+00:00"
         },
         {
             "name": "symfony/clock",
@@ -3620,8 +3572,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T18:16:24+00:00",
-            "published-time": "2026-12-17T18:39:20+00:00"
+            "time": "2026-12-17T18:16:24+00:00"
         },
         {
             "name": "symfony/config",
@@ -3700,8 +3651,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T08:31:11+00:00",
-            "published-time": "2026-12-18T09:19:58+00:00"
+            "time": "2026-12-18T08:31:11+00:00"
         },
         {
             "name": "symfony/console",
@@ -3802,8 +3752,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T18:16:58+00:00",
-            "published-time": "2026-12-17T18:39:05+00:00"
+            "time": "2026-12-17T18:16:58+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -3875,8 +3824,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T12:42:33+00:00",
-            "published-time": "2026-11-27T12:43:00+00:00"
+            "time": "2026-11-27T12:42:33+00:00"
         },
         {
             "name": "symfony/doctrine-messenger",
@@ -3952,8 +3900,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-14T14:39:00+00:00",
-            "published-time": "2026-12-14T14:39:35+00:00"
+            "time": "2026-12-14T14:39:00+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -4042,8 +3989,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T16:43:15+00:00",
-            "published-time": "2026-12-09T07:33:38+00:00"
+            "time": "2026-12-08T16:43:15+00:00"
         },
         {
             "name": "symfony/event-dispatcher-contracts",
@@ -4124,8 +4070,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T12:42:33+00:00",
-            "published-time": "2026-11-27T12:43:00+00:00"
+            "time": "2026-11-27T12:42:33+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -4197,8 +4142,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T10:45:04+00:00",
-            "published-time": "2026-12-18T10:49:01+00:00"
+            "time": "2026-12-18T10:45:04+00:00"
         },
         {
             "name": "symfony/http-client",
@@ -4304,8 +4248,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T10:45:04+00:00",
-            "published-time": "2026-12-18T10:48:56+00:00"
+            "time": "2026-12-18T10:45:04+00:00"
         },
         {
             "name": "symfony/http-client-contracts",
@@ -4388,8 +4331,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T08:31:11+00:00",
-            "published-time": "2026-12-18T09:20:08+00:00"
+            "time": "2026-12-18T08:31:11+00:00"
         },
         {
             "name": "symfony/http-foundation",
@@ -4472,8 +4414,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T08:31:11+00:00",
-            "published-time": "2026-12-18T09:19:47+00:00"
+            "time": "2026-12-18T08:31:11+00:00"
         },
         {
             "name": "symfony/lock",
@@ -4560,8 +4501,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T18:16:58+00:00",
-            "published-time": "2026-12-17T18:39:08+00:00"
+            "time": "2026-12-17T18:16:58+00:00"
         },
         {
             "name": "symfony/mercure",
@@ -4648,8 +4588,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-07T21:19:29+00:00",
-            "published-time": "2026-10-07T21:19:41+00:00"
+            "time": "2026-10-07T21:19:29+00:00"
         },
         {
             "name": "symfony/messenger",
@@ -4751,8 +4690,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T10:45:04+00:00",
-            "published-time": "2026-12-18T10:49:00+00:00"
+            "time": "2026-12-18T10:45:04+00:00"
         },
         {
             "name": "symfony/options-resolver",
@@ -4824,8 +4762,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T07:10:43+00:00",
-            "published-time": "2026-12-15T07:52:10+00:00"
+            "time": "2026-12-15T07:10:43+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -4909,8 +4846,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-10T16:19:42+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-deepclone",
@@ -4998,8 +4934,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T08:29:24+00:00",
-            "published-time": "2026-12-05T08:57:59+00:00"
+            "time": "2026-12-05T08:29:24+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -5082,8 +5017,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:26+00:00",
-            "published-time": "2026-12-05T12:29:51+00:00"
+            "time": "2026-12-05T12:29:26+00:00"
         },
         {
             "name": "symfony/polyfill-intl-normalizer",
@@ -5169,8 +5103,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-23T22:02:09+00:00",
-            "published-time": "2026-09-24T05:21:05+00:00"
+            "time": "2026-09-23T22:02:09+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -5256,8 +5189,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T12:48:47+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php83",
@@ -5338,8 +5270,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T12:48:47+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php85",
@@ -5420,8 +5351,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-30T15:20:09+00:00",
-            "published-time": "2026-11-15T07:41:59+00:00"
+            "time": "2026-10-30T15:20:09+00:00"
         },
         {
             "name": "symfony/rate-limiter",
@@ -5503,8 +5433,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T11:06:32+00:00",
-            "published-time": "2026-12-10T11:32:36+00:00"
+            "time": "2026-12-10T11:06:32+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -5592,8 +5521,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T12:42:33+00:00",
-            "published-time": "2026-11-27T12:43:02+00:00"
+            "time": "2026-11-27T12:42:33+00:00"
         },
         {
             "name": "symfony/string",
@@ -5684,8 +5612,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T10:45:04+00:00",
-            "published-time": "2026-12-18T10:49:04+00:00"
+            "time": "2026-12-18T10:45:04+00:00"
         },
         {
             "name": "symfony/translation",
@@ -5785,8 +5712,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-17T18:16:58+00:00",
-            "published-time": "2026-12-17T18:39:18+00:00"
+            "time": "2026-12-17T18:16:58+00:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -5869,8 +5795,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T12:42:33+00:00",
-            "published-time": "2026-11-27T12:43:01+00:00"
+            "time": "2026-11-27T12:42:33+00:00"
         },
         {
             "name": "symfony/var-dumper",
@@ -5959,8 +5884,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T08:31:11+00:00",
-            "published-time": "2026-12-18T09:19:50+00:00"
+            "time": "2026-12-18T08:31:11+00:00"
         },
         {
             "name": "symfony/web-link",
@@ -6051,8 +5975,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-18T08:31:11+00:00",
-            "published-time": "2026-12-18T09:19:58+00:00"
+            "time": "2026-12-18T08:31:11+00:00"
         },
         {
             "name": "tracy/tracy",
@@ -6135,8 +6058,7 @@
                 "issues": "https://github.com/nette/tracy/issues",
                 "source": "https://github.com/nette/tracy/tree/v2.13"
             },
-            "time": "2026-12-01T22:46:40+00:00",
-            "published-time": "2026-12-01T22:46:52+00:00"
+            "time": "2026-12-01T22:46:40+00:00"
         },
         {
             "name": "web-token/jwt-library",
@@ -6227,8 +6149,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-12T08:53:10+00:00",
-            "published-time": "2026-12-12T08:53:29+00:00"
+            "time": "2026-12-12T08:53:10+00:00"
         },
         {
             "name": "web-token/jwt-rsa15",
@@ -6291,8 +6212,7 @@
             "support": {
                 "source": "https://github.com/web-token/jwt-rsa15/tree/4.4.x"
             },
-            "time": "2026-12-07T10:25:22+00:00",
-            "published-time": "2026-12-12T08:53:30+00:00"
+            "time": "2026-12-07T10:25:22+00:00"
         },
         {
             "name": "web-token/jwt-unsecured",
@@ -6355,8 +6275,7 @@
             "support": {
                 "source": "https://github.com/web-token/jwt-unsecured/tree/4.4.x"
             },
-            "time": "2026-12-07T10:25:22+00:00",
-            "published-time": "2026-12-12T08:53:30+00:00"
+            "time": "2026-12-07T10:25:22+00:00"
         }
     ],
     "packages-dev": [
@@ -6433,8 +6352,7 @@
                 "issues": "https://github.com/nette/tester/issues",
                 "source": "https://github.com/nette/tester/tree/master"
             },
-            "time": "2026-11-06T01:53:12+00:00",
-            "published-time": "2026-11-06T01:53:47+00:00"
+            "time": "2026-11-06T01:53:12+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -6499,8 +6417,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T15:41:55+00:00",
-            "published-time": "2026-12-18T15:44:03+00:00"
+            "time": "2026-12-18T15:41:55+00:00"
         },
         {
             "name": "phpstan/phpstan-nette",
@@ -6564,8 +6481,7 @@
                 "issues": "https://github.com/phpstan/phpstan-nette/issues",
                 "source": "https://github.com/phpstan/phpstan-nette/tree/2.0.x"
             },
-            "time": "2026-12-16T12:08:16+00:00",
-            "published-time": "2026-12-16T12:08:21+00:00"
+            "time": "2026-12-16T12:08:16+00:00"
         },
         {
             "name": "raneomik/tracy-dark-mode",
@@ -6631,8 +6547,7 @@
                 "issues": "https://github.com/raneomik/tracy-dark-mode/issues",
                 "source": "https://github.com/raneomik/tracy-dark-mode/tree/main"
             },
-            "time": "2026-12-18T22:20:49+00:00",
-            "published-time": "2026-12-18T22:21:05+00:00"
+            "time": "2026-12-18T22:20:49+00:00"
         },
         {
             "name": "rector/rector",
@@ -6692,21 +6607,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T22:13:34+00:00",
-            "published-time": "2026-12-18T22:13:40+00:00"
+            "time": "2026-12-18T22:13:34+00:00"
         },
         {
             "name": "symplify/easy-coding-standard",
-            "version": "13.3.27",
+            "version": "13.3.28",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ecsphp/ecs.git",
-                "reference": "1376e3fec2ffa10083f586b2dd21ccc94c31d61a"
+                "reference": "ced6855dae5d666f49ed41f96add344d6e0ab938"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/1376e3fec2ffa10083f586b2dd21ccc94c31d61a",
-                "reference": "1376e3fec2ffa10083f586b2dd21ccc94c31d61a",
+                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/ced6855dae5d666f49ed41f96add344d6e0ab938",
+                "reference": "ced6855dae5d666f49ed41f96add344d6e0ab938",
                 "shasum": ""
             },
             "require": {
@@ -6739,10 +6653,9 @@
             ],
             "support": {
                 "issues": "https://github.com/ecsphp/ecs/issues",
-                "source": "https://github.com/ecsphp/ecs/tree/13.3.27"
+                "source": "https://github.com/ecsphp/ecs/tree/13.3.28"
             },
-            "time": "2026-12-18T13:22:17+00:00",
-            "published-time": "2026-12-18T13:22:25+00:00"
+            "time": "2026-12-22T15:07:40+00:00"
         }
     ],
     "aliases": [],
@@ -6765,5 +6678,5 @@
         "php": ">= 8.5"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
